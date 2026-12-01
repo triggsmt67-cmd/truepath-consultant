@@ -258,7 +258,7 @@ export default function LeadResponsePage() {
             >
               <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wide mb-8 border border-primary/20">
                 <BellRing className="w-4 h-4" />
-                Missoula, Montana
+                Based in Lolo, Montana
               </motion.div>
 
               <motion.h1 variants={itemVariants} className="font-serif text-[clamp(2.5rem,4.2vw,4rem)] font-medium leading-[1.05] tracking-tight text-foreground mb-8">
@@ -615,7 +615,7 @@ export default function LeadResponsePage() {
 
               <div className="text-background/80 text-lg leading-relaxed mb-8">
                 <p>
-                  I’m Trevor Riggs, based in Missoula. This service is for owner-operated and family-run businesses handling calls, service requests, appointments, or estimates. We work around the people and capacity you actually have.
+                  I’m Trevor Riggs, based in Lolo, Montana. This service is for owner-operated and family-run businesses handling calls, service requests, appointments, or estimates. We work around the people and capacity you actually have.
                 </p>
               </div>
 

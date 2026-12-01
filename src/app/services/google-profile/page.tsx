@@ -247,7 +247,7 @@ export default function GoogleProfilePage() {
               className="flex flex-col justify-center"
             >
               <motion.div variants={itemVariants} className="text-sm font-medium uppercase tracking-widest text-primary mb-6 flex items-center gap-3">
-                <span className="w-8 h-px bg-primary"></span> Missoula, Montana
+                <span className="w-8 h-px bg-primary"></span> Based in Lolo, Montana
               </motion.div>
 
               <h1 className="max-w-3xl font-serif font-medium text-[clamp(2.5rem,4.2vw,4rem)] leading-[1.08] tracking-tight">
@@ -601,7 +601,7 @@ export default function GoogleProfilePage() {
 
               <div className="text-background/80 text-lg leading-relaxed mb-8">
                 <p>
-                  I’m Trevor Riggs, based in Missoula. I work with owner-operated and family-run service businesses in Missoula and across Montana. The review starts with the services you provide and the places where you actually take jobs.
+                  I’m Trevor Riggs, based in Lolo, Montana. I work with owner-operated and family-run service businesses in Missoula and across Montana. The review starts with the services you provide and the places where you actually take jobs.
                 </p>
               </div>
 

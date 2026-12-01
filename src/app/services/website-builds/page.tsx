@@ -109,7 +109,7 @@ export default function WebsiteBuildsPage() {
           <div className="max-w-[1400px] mx-auto">
             <div className="flex flex-wrap justify-between gap-3 border-t border-muted-border pt-5 mb-10 text-xs uppercase tracking-widest text-primary font-medium">
               <p>Website strategy &amp; builds</p>
-              <p>Missoula, Montana</p>
+              <p>Based in Lolo, Montana</p>
             </div>
             <div className="grid lg:grid-cols-[1.65fr_1fr] gap-12 lg:gap-24 items-end">
               <div>

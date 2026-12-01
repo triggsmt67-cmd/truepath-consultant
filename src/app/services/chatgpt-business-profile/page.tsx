@@ -33,7 +33,7 @@ export default function ChatGPTBusinessProfilePage() {
     <main className="pt-32 relative z-10">
       <section className="px-6 md:px-12 pt-8 pb-16 md:pb-24">
         <div className="max-w-[1280px] mx-auto">
-          <p className="text-xs uppercase tracking-widest text-primary mb-8">ChatGPT Business Profile help · Missoula, Montana</p>
+          <p className="text-xs uppercase tracking-widest text-primary mb-8">ChatGPT Business Profile help · Based in Lolo, Montana</p>
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-20 items-start">
             <div>
               <h1 className="font-serif text-[clamp(2.8rem,5.5vw,5.2rem)] leading-[1.03] tracking-tight font-medium">ChatGPT Business Profile setup <span className="text-primary">for service businesses.</span></h1>
