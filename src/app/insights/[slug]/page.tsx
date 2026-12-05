@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 import DrawerButton from "@/components/DrawerButton";
 import Link from "next/link";
 import Image from "next/image";
-import { getPostBySlug, getAllPosts } from "@/lib/wordpress";
+import { getPostBySlug, getAllPosts, getPostSeoTitle } from "@/lib/wordpress";
 import { sanitizeWordPressHtml } from "@/lib/wordpress-content";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { ArrowLeft, Calendar, Zap } from "lucide-react";
@@ -72,13 +72,14 @@ export async function generateMetadata({
     };
   }
 
+  const seoTitle = await getPostSeoTitle(post.slug);
   const cleanDescription = createMetaDescription(post.excerpt);
 
   const imageUrl = post.featuredImage?.node?.sourceUrl;
 
   return {
     title: {
-      absolute: searchTitleBySlug[post.slug] || post.title,
+      absolute: seoTitle || searchTitleBySlug[post.slug] || post.title,
     },
     description: cleanDescription,
     authors: [{ name: "Trevor Riggs", url: "https://truepath406.com/#credibility" }],

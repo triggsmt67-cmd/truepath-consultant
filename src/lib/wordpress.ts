@@ -3,6 +3,7 @@ import "server-only";
 const DEFAULT_WORDPRESS_API_URL = "https://admin.truepath406.com";
 const POSTS_PER_PAGE = 100;
 const WORDPRESS_REQUEST_TIMEOUT_MS = 10_000;
+const WORDPRESS_SEO_TIMEOUT_MS = 3_000;
 
 interface GraphQLError {
   message: string;
@@ -152,6 +153,51 @@ export async function getAllPosts(): Promise<PostNode[]> {
   } while (after);
 
   return posts;
+}
+
+// Yoast exposes resolved SEO titles in REST, not in this site's GraphQL schema.
+export async function getPostSeoTitle(slug: string): Promise<string | undefined> {
+  try {
+    const url = new URL(getWordPressGraphQLUrl());
+    url.pathname = url.pathname.replace(/\/graphql$/, "/wp-json/wp/v2/posts");
+    url.search = new URLSearchParams({
+      slug,
+      per_page: "1",
+      _fields: "slug,title,yoast_head_json",
+    }).toString();
+
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(WORDPRESS_SEO_TIMEOUT_MS),
+      next: { revalidate: 3600, tags: ["wordpress"] },
+    });
+    if (!response.ok) return undefined;
+
+    const posts = (await response.json()) as
+      | Array<{ slug?: string; title?: { rendered?: string }; yoast_head_json?: { title?: string } }>
+      | null;
+    if (!Array.isArray(posts)) return undefined;
+
+    const post = posts.find((entry) => entry?.slug === slug);
+    const value = post?.yoast_head_json?.title;
+    const headline = post?.title?.rendered;
+    if (typeof value !== "string" || !value.trim() || typeof headline !== "string") {
+      return undefined;
+    }
+
+    // Don't let the current backend's default title template replace existing titles.
+    const title = value.trim();
+    const renderedTitle = headline.trim();
+    if (
+      title === renderedTitle ||
+      title.replace(/\s+[-–—|](?:\s+Truepath Admin)?$/i, "").trim() === renderedTitle
+    ) {
+      return undefined;
+    }
+    return title;
+  } catch {
+    // Missing Yoast data, a timeout, or an API error must not break the article.
+    return undefined;
+  }
 }
 
 export async function getPostBySlug(slug: string): Promise<PostNode | null> {
