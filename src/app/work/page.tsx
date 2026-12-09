@@ -6,6 +6,7 @@ import HashScrollHandler from "@/components/HashScrollHandler";
 import { MotionArticle, MotionDiv } from "@/components/MotionPrimitives";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const CASE_STUDIES = [
   {
@@ -26,10 +27,10 @@ const CASE_STUDIES = [
     client: "Benchmark Automotive Service",
     industry: "Automotive Repair",
     url: "https://www.benchmarkmissoula.com",
-    symptom: "As a new business, Benchmark Automotive was nearly invisible on Google. The website received no meaningful search traffic and didn't reflect the quality of the shop or its work.",
-    diagnosis: "Google had very few signals confirming the business's relevance and credibility. Its business profile, service categories, website information, local citations, and inbound links were either incomplete or missing.",
-    cure: "We rebuilt the Google Business Profile, corrected and completed its categories and business information, strengthened its local listings, and created a new website that aligned with the profile and better represented the shop.",
-    result: "Benchmark Automotive now receives calls from Google and its website every day.",
+    symptom: "Benchmark was a new Missoula repair shop with incomplete categories and business details on Google. Its website needed to explain the repair work and give customers a clear way to contact the shop.",
+    diagnosis: "Someone looking for help with a car problem needed more than the shop’s name. The Google listing and the page it linked to needed to make the services, location, and next step clear.",
+    cure: "I corrected the Google Business Profile’s categories and business details, cleaned up its local listings, and rebuilt the website around the shop’s repair services. The service pages explain what the shop can check and how to call or request an appointment.",
+    result: "Benchmark now receives calls every day.",
     image: "/images/benchmark-automotive.webp"
   },
   {
@@ -94,6 +95,58 @@ const workCollectionSchema = {
     })),
   },
 };
+
+function BenchmarkEvidence() {
+  return (
+    <section aria-labelledby="benchmark-evidence-heading" className="mt-16 border-t border-muted-border pt-12">
+      <div className="max-w-3xl">
+        <p className="text-sm text-muted-text mb-4">Project work and report review: Trevor Riggs, True Path Digital · December 9, 2026</p>
+        <h4 id="benchmark-evidence-heading" className="font-serif text-3xl md:text-4xl font-medium leading-tight">What the reports show</h4>
+        <p className="mt-4 text-muted-text leading-relaxed">Benchmark’s Google Business Profile recorded these actions from September 1 through November 30, 2026.</p>
+      </div>
+
+      <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+        {[
+          { value: "99", label: "Call-button clicks" },
+          { value: "55", label: "Website clicks" },
+          { value: "160", label: "Direction requests" },
+        ].map((metric) => (
+          <div key={metric.label} className="border-t border-primary/30 pt-5 flex flex-col">
+            <dt className="text-sm text-muted-text mt-2">{metric.label}</dt>
+            <dd className="order-first font-serif text-5xl md:text-6xl leading-none text-foreground">{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-6 max-w-3xl space-y-4 text-muted-text leading-relaxed">
+        <p className="text-sm">Source: Benchmark’s Google Business Profile Performance. A <a href="https://support.google.com/business/answer/9918094" className="underline underline-offset-4 hover:text-primary">call-button click</a> is a click on the profile’s phone button, not a completed call or a booked job. It does not count every call the shop receives.</p>
+        <p>The profile also appeared for service searches including “mechanic,” “oil change service,” and “auto repair missoula.” Customers could find it for repair needs as well as the business name.</p>
+      </div>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h4 className="font-serif text-2xl font-medium mb-4">Website activity in Google Search</h4>
+          <p className="text-muted-text leading-relaxed">From September 8 through December 7, 2026, Google Search Console recorded <strong className="font-medium text-foreground">3,379 impressions and 63 clicks</strong> to Benchmark’s website in Web (text) results.</p>
+          <p className="mt-4 text-muted-text leading-relaxed">Google’s separate Generative AI features report recorded 273 impressions and 1 click over that same period. These are Google Search figures, separate from the ChatGPT observation.</p>
+          <p className="mt-4 text-sm text-muted-text leading-relaxed">Source: Benchmark’s Google Search Console, reviewed December 9, 2026. These figures are not added to the Google Profile totals.</p>
+        </div>
+        <div>
+          <h4 className="font-serif text-2xl font-medium mb-4">One observed ChatGPT recommendation</h4>
+          <p className="text-muted-text leading-relaxed">In a response I reviewed on December 9, 2026, ChatGPT recommended Benchmark as a “diagnostic-first alternative” for this question:</p>
+          <blockquote className="mt-4 border-l-2 border-primary pl-5 text-foreground leading-relaxed">“Who’s the best mechanic in Missoula to help me with my electrical repair?”</blockquote>
+          <p className="mt-4 text-muted-text leading-relaxed">The response described Benchmark as a fit for electrical faults, unexplained battery drains, and intermittent problems. This is one observed response, not a lasting ranking or a promise of future recommendations.</p>
+        </div>
+      </div>
+
+      <div className="mt-12 max-w-3xl">
+        <h4 className="font-serif text-2xl font-medium mb-4">A service page built around the customer’s problem</h4>
+        <p className="text-muted-text leading-relaxed">Look at Benchmark’s <a href="https://www.benchmarkmissoula.com/services/electrical-diagnostics" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">electrical diagnostics page</a>. It starts with symptoms such as a battery that keeps going dead, explains what the shop may check, and gives the customer a way to call or request an appointment. They don’t have to identify a failed part before asking for help.</p>
+        <p className="mt-4 text-sm text-muted-text leading-relaxed">The reports cover different periods and measures. They document activity; they do not measure a before-and-after increase caused by the project or establish which changes led to the ChatGPT recommendation.</p>
+        <Link href="/services/google-profile" className="inline-block mt-6 underline underline-offset-4 text-foreground hover:text-primary">How I review a Google Business Profile</Link>
+      </div>
+    </section>
+  );
+}
 
 export default function WorkPage() {
   return (
@@ -175,6 +228,9 @@ export default function WorkPage() {
                       <p className="font-serif text-[clamp(1.5rem,2.5vw,2rem)] leading-snug text-foreground">
                         {study.result}
                       </p>
+                      {study.slug === "benchmark-automotive-service" && (
+                        <p className="mt-4 text-sm text-muted-text leading-relaxed">Based on my work with the shop. Not every call starts with the Google Maps call button; the figures below measure the actions Google records.</p>
+                      )}
                     </div>
                   </div>
 
@@ -205,6 +261,7 @@ export default function WorkPage() {
                   </div>
 
                 </div>
+                {study.slug === "benchmark-automotive-service" && <BenchmarkEvidence />}
               </MotionArticle>
             ))}
           </div>
