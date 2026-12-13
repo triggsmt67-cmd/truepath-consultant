@@ -1,0 +1,40 @@
+.example {
+  display: grid;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  gap: 2rem;
+}
+.choices { margin-top: 2rem; border-top: 1px solid var(--color-muted-border); }
+.choices button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: .7rem;
+  text-align: left;
+  min-height: 3.75rem;
+  padding-inline: .125rem;
+  color: var(--color-muted-text);
+  border-bottom: 1px solid var(--color-muted-border);
+  font-size: 1.075rem;
+  cursor: pointer;
+  transition: color .2s, padding .22s;
+}
+.choices button[aria-pressed="true"], .choices button:hover { color: var(--color-primary); }
+.choices button[aria-pressed="true"] { padding-inline-start: .6rem; border-color: currentColor; }
+.choices button[aria-pressed="false"] svg:last-child { opacity: .25; }
+.record {
+  background: #fffefa;
+  box-shadow: 0 1.4rem 3rem #0a181615;
+  border: 1px solid var(--color-muted-border);
+  padding: clamp(1.5rem, 3.5vw, 3.25rem);
+  align-content: center;
+}
+@media (min-width: 900px) {
+  .example { grid-template-columns: 4fr 5fr; gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+  .record { min-height: 27rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record > div { animation: enter .26s ease-out; }
+}
+@keyframes enter { from { opacity: .3; transform: translateY(5px); } }

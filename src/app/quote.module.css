@@ -1,0 +1,194 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  margin-block: clamp(2.25rem, 3.5vw, 4rem);
+  scroll-margin-top: 6rem;
+}
+
+/* Extend the landscape to the viewport while keeping the quote on the page grid. */
+.landscape {
+  container-type: size;
+  overflow: hidden;
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  height: 100%;
+  left: 50%;
+  translate: -50%;
+  width: 100vw;
+}
+
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--color-background), transparent 27%, transparent 72%, var(--color-background)),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-background) 90%, transparent), color-mix(in srgb, var(--color-background) 57%, transparent) 43%, transparent 67%);
+}
+
+/* Keep the lights and the photo on the same 3:1 canvas, including on narrow screens. */
+.panorama {
+  --focus: 78%;
+  position: absolute;
+  width: max(100%, 300cqh);
+  aspect-ratio: 3;
+  top: 50%;
+  left: var(--focus);
+  translate: calc(-1 * var(--focus)) -50%;
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  --play: paused;
+}
+
+.lights[data-playing="true"] { --play: running; }
+
+@media (min-width: 700px) and (max-width: 850px) {
+  .lights { mask-image: linear-gradient(90deg, transparent 57%, black 64%); }
+}
+
+.motion {
+  position: absolute;
+  right: 0;
+  bottom: .5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-background) 54%, transparent);
+  border: 1px solid #ffffff59;
+  cursor: pointer;
+  transition: opacity .25s, border-color .25s;
+}
+
+.motion:hover { border-color: var(--color-primary); }
+
+@media (hover: hover) {
+  .scene:not(:hover) .motion:not(:focus-visible) { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights, .motion { display: none; }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(26rem, 40vw, 52rem);
+  padding-block: 5rem;
+  padding-inline-start: 4%;
+  font: 500 clamp(2.5rem, 5.1vw, 5.5rem)/1.06 var(--font-newsreader), serif;
+  letter-spacing: -.04em;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  height: .53em;
+  font-size: 1.55em;
+  line-height: 1;
+  padding-top: .42em;
+  color: var(--color-primary);
+  margin-bottom: .08em;
+}
+
+.copy p span, .copy em { display: block; }
+
+.copy em {
+  color: var(--color-primary);
+  font-size: 1.23em;
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+
+@media (max-width: 699px) {
+  .landscape { height: 72vw; }
+  .panorama { --focus: 86%; }
+
+  .landscape::after {
+    background: linear-gradient(var(--color-background), transparent 32%, transparent 78%, var(--color-background));
+  }
+
+  .copy {
+    padding: 1rem 0 69vw;
+    font-size: 9.3vw;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .window { animation: shimmer ease-in-out infinite var(--play); }
+
+  .nearRoad {
+    offset-path: path("M1347 476 Q1367 472 1377 469 T1398 469 L1416 463 L1429 464");
+    animation: travel 13s linear -3s infinite var(--play);
+  }
+
+  .farRoad {
+    offset-path: path("M1539 423 L1512 423 L1481 422 L1459 422 L1430 423");
+    animation: travel 19s linear -11s infinite var(--play);
+  }
+
+  .taillight { animation: glow 8s ease-in-out -1s infinite var(--play); }
+
+  @supports (animation-timeline: view()) {
+    .scene { view-timeline: --quote; }
+    .copy em {
+      animation: highlight linear both;
+      animation-timeline: --quote;
+      animation-range: entry 30% entry 85%;
+    }
+  }
+}
+
+@keyframes shimmer {
+  0%, 46%, 100% { opacity: .05; }
+  20% { opacity: .96; }
+  61% { opacity: .48; }
+  72% { opacity: .24; }
+  82% { opacity: .65; }
+}
+
+@keyframes travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  10%, 74% { opacity: .96; }
+  85%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: .09; }
+  34% { opacity: .65; }
+  58% { opacity: .32; }
+  74% { opacity: .42; }
+}
+
+@keyframes highlight {
+  from { color: var(--color-foreground); transform: translateY(.12em); }
+}
+
+/* The campaign opens on the same valley, with more shade behind the offer. */
+.landscape[data-hero="true"] + .motion { bottom: calc(var(--ridge-height) * .72); }
+.landscape[data-hero="true"]::after {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-midnight) 60%, transparent), transparent 34%, transparent 72%, var(--color-background)),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-background) 94%, transparent) 0%, color-mix(in srgb, var(--color-background) 86%, transparent) 26%, color-mix(in srgb, var(--color-background) 65%, transparent) 43%, transparent 69%);
+}
+.landscape[data-hero="true"] .panorama { --focus: 79%; }
+.landscape[data-hero="true"] .lights { mask-image: linear-gradient(90deg, transparent 54%, black 65%); }
+@media (max-width: 799px) {
+  .landscape[data-hero="true"] { height: min(75vw, 26rem); }
+  .landscape[data-hero="true"] .panorama { --focus: 86%; }
+  .landscape[data-hero="true"] .lights { mask-image: none; }
+  .landscape[data-hero="true"]::after {
+    background: linear-gradient(var(--color-background), transparent 33%, transparent 74%, var(--color-background));
+  }
+}

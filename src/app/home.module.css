@@ -1,0 +1,366 @@
+/* The hero, services and case studies share the route's margins. */
+.home > section[id] { scroll-margin-top: 4.75rem; }
+
+.prose {
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--color-muted-text);
+  text-wrap: pretty;
+}
+
+.prose p + p { margin-top: 1rem; }
+
+/* The valley, the two paper sections, and the closing scene. */
+.valley, .founder, .review, .work, .practice, .reach {
+  position: relative;
+  padding: var(--breathing-room) var(--edge);
+  isolation: isolate;
+}
+
+.founder, .work {
+  background-color: var(--mist);
+}
+
+.valley, .founder, .work {
+  padding-bottom: calc(var(--ridge-height) + var(--breathing-room) * .55);
+}
+
+.opening, .checks, .founder, .review, .study, .reach {
+  display: grid;
+  gap: 2rem var(--column-gap);
+  align-items: center;
+}
+
+.label {
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  font-size: .8125rem;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.opening h2, .checks h3, .letter h2, .reviewCopy h2, .sectionTop h2, .reach h2 {
+  font: 400 clamp(2.7rem, 4.8vw, 4.75rem)/1.03 var(--book);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  line-height: 1.35;
+  text-underline-offset: .3em;
+}
+
+.textLink svg { flex-shrink: 0; }
+.textLink:hover, .study:hover .textLink { text-decoration: underline; }
+
+.valley, .practice { background: var(--pine); }
+
+.opening h2 {
+  font-style: italic;
+  font-size: clamp(2.6rem, 4.2vw, 4.1rem);
+}
+
+.opening .prose { max-width: 38rem; }
+.opening .prose p + p { color: var(--color-foreground); }
+.checks { align-items: start; padding-top: 1rem; }
+.checks h3 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.2rem, 3.1vw, 3.25rem);
+}
+
+.questions { border-top: 1px solid var(--color-muted-border); }
+
+.questions details { border-bottom: 1px solid var(--color-muted-border); }
+
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 1.425rem;
+  list-style: none;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  cursor: pointer;
+}
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary svg { flex-shrink: 0; color: var(--color-primary); }
+.questions summary:hover { color: var(--color-primary); }
+.questions details[open] summary svg { rotate: 45deg; }
+.questions details p {
+  color: var(--color-muted-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 35rem;
+  text-wrap: pretty;
+}
+.questions a { margin: 1.25rem 0 1.5rem; }
+
+/* A portrait and a short letter from Lolo. */
+.founder {
+  --ridge-height: max(10vw, 4rem);
+  padding-top: calc(.8 * var(--breathing-room));
+}
+.portrait {
+  width: min(88%, 25.625rem);
+  justify-self: center;
+}
+.portrait img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 12px 25px -12px #15332955;
+}
+.portrait figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font: italic 400 1.45rem/1 var(--book);
+  letter-spacing: -.02em;
+}
+.portrait svg { color: var(--color-primary); }
+.letter { max-width: 38rem; }
+.letter h2 { margin-bottom: 1.625rem; }
+.promise {
+  margin-top: 1.75rem;
+  font: 400 clamp(1.55rem, 2vw, 2rem)/1.26 var(--book);
+  letter-spacing: -.023em;
+  text-wrap: pretty;
+  color: #244d42;
+}
+
+/* A desk at dusk. */
+.review {
+  background:
+    linear-gradient(var(--dusk), transparent 25%),
+    url("/images/ridgelines.svg") right 35% / min(100%, 75rem) auto no-repeat,
+    radial-gradient(ellipse at 80% 36%, #2c485e, transparent 65%),
+    linear-gradient(150deg, var(--dusk), #102121);
+  padding-block: calc(var(--breathing-room) * 1.12);
+  row-gap: 3.75rem;
+}
+.reviewCopy h2 { margin-bottom: 1.7rem; text-wrap: wrap; }
+.price {
+  padding-top: 2rem;
+  display: flex;
+  gap: .8rem;
+  align-items: baseline;
+  color: var(--color-muted-text);
+  font-size: 1.0625rem;
+}
+.price span {
+  color: var(--color-foreground);
+  font: 400 clamp(2.625rem, 3.5vw, 3.625rem)/1 var(--book);
+  letter-spacing: -.035em;
+}
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem clamp(1.5rem, 2.4vw, 2.25rem);
+  margin-top: 1.75rem;
+}
+
+/* Two portfolio spreads. */
+.sectionTop {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+.sectionTop h2 { font-size: clamp(2.4rem, 3.8vw, 3.875rem); }
+.work .sectionTop h2 { max-width: 19ch; }
+.study {
+  padding-top: clamp(2.5rem, 4.75vw, 5rem);
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+  border-top: 1px solid #172f2c40;
+}
+.study + .study { margin-top: clamp(3rem, 5vw, 5.75rem); }
+.project {
+  overflow: hidden;
+  box-shadow: 0 1.25rem 2.8rem -1.55rem #09231f63;
+}
+.project img { width: 100%; height: auto; }
+.story { max-width: 32rem; }
+.story h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.outcome {
+  margin: 1.5rem 0 1.25rem;
+  font: italic 400 clamp(2.125rem, 3.6vw, 3.375rem)/1 var(--book);
+  letter-spacing: -.04em;
+  color: #3a574e;
+}
+.outcome span {
+  color: #152e27;
+  font-size: clamp(4.2rem, 7.2vw, 7.25rem);
+  font-style: normal;
+  letter-spacing: -.055em;
+}
+.story p + p {
+  color: var(--color-muted-text);
+  font-size: clamp(1.0625rem, 1.32vw, 1.1875rem);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.story .textLink { margin-top: 1.4rem; }
+
+/* Photographs are links, with the label and description always visible. */
+.practice { padding-top: calc(.75 * var(--breathing-room)); }
+.services {
+  display: grid;
+  margin-top: clamp(2rem, 4vw, 4rem);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+}
+.service {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.5rem, 2.4vw, 2.5rem);
+  overflow: hidden;
+  min-height: 19.5rem;
+}
+.servicePhoto, .servicePhoto::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.servicePhoto::after {
+  content: "";
+  z-index: auto;
+  background: linear-gradient(to top, #071512 1%, #071512e6 24%, #07151242 65%, #07151205);
+}
+.servicePhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.service h3 {
+  font: 400 clamp(1.7rem, 2.35vw, 2.4rem)/1.05 var(--book);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.service p {
+  margin-top: .8rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: #e3eae6;
+  max-width: 25rem;
+}
+.service svg {
+  margin-block: 0 .2rem;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+.service:first-child { min-height: 25rem; }
+.service:first-child h3 { font-size: clamp(2.2rem, 3.8vw, 4rem); }
+.service:first-child p { font-size: clamp(1.05rem, 1.35vw, 1.22rem); }
+.service:first-child .servicePhoto::after {
+  background: linear-gradient(to top, #071512f7, #071512c7 21%, transparent 65%);
+}
+.service:last-child img { object-position: 50% 37%; }
+
+.reach {
+  row-gap: 2.5rem;
+}
+.reach h2 { margin-bottom: 1.6rem; }
+.reach em { color: var(--color-primary); }
+.reach .prose { max-width: 29rem; }
+.form {
+  min-width: 0;
+  border-top: 1px solid var(--color-muted-border);
+  padding-top: 2.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .textLink svg, .questions summary svg, .service svg {
+    transition: transform .25s, rotate .25s;
+  }
+  .project img, .servicePhoto img {
+    transition: transform .7s cubic-bezier(.24,.74,.26,1);
+  }
+  .textLink:hover svg, .study:hover svg, .service:is(:hover,:focus-visible) svg {
+    transform: translate(3px, -3px);
+  }
+  .service:is(:hover,:focus-visible) img, .study:is(:hover,:focus-visible) img {
+    transform: scale(1.035);
+  }
+}
+
+@media (min-width: 760px) {
+  .opening { grid-template-columns: .92fr 1.08fr; }
+  .checks { grid-template-columns: .8fr 1.2fr; }
+  .founder { grid-template-columns: .86fr 1.14fr; }
+  .study { grid-template-columns: 1.08fr 1fr; }
+  .study + .study { grid-template-columns: 1fr 1.08fr; }
+  .study + .study .project { order: 2; }
+}
+@media (min-width: 900px) {
+  .review, .reach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form {
+    border-top: 0;
+    padding-top: 0;
+    border-left: 1px solid #8daaac61;
+    padding-left: var(--column-gap);
+  }
+  .services { grid-template-columns: 1.15fr 1fr; }
+  .service:first-child {
+    grid-row: span 2;
+    padding: clamp(2rem, 3.2vw, 3.25rem);
+  }
+}
+@media (min-width: 760px) and (max-width: 1120px) {
+  .outcome { display: grid; gap: .25rem; }
+  .reviewCopy h2 { font-size: 3.4rem; }
+  .servicePhoto::after {
+    background: linear-gradient(to top, #071512, #071512ec 33%, #07151242 75%, #07151205);
+  }
+}
+@media (max-width: 899px) {
+  .reviewCopy { max-width: 37rem; margin-inline: auto; }
+  .service:first-child { min-height: clamp(25rem, 76vw, 32rem); }
+  .service:not(:first-child) { min-height: clamp(20rem, 52vw, 25rem); }
+}
+@media (max-width: 759px) {
+  .opening { gap: 1.25rem; }
+  .portrait { width: min(86%, 20rem); }
+  .founder { padding-top: 2.25rem; gap: 2.5rem; }
+  .letter h2, .review h2 { margin-bottom: 1.35rem; }
+  .letter h2 { font-size: min(11vw, 2.7rem); }
+  .checks h3, .opening h2 { font-size: min(10vw, 2.6rem); }
+  .reach .prose p + p { margin-top: .5rem; }
+  .reviewCopy h2 { font-size: clamp(2.125rem, 10vw, 3.5rem); }
+  .service:first-child h3 { font-size: 2rem; }
+  .servicePhoto::after, .service:first-child .servicePhoto::after {
+    background:
+      radial-gradient(ellipse 45% 35% at top right, #071512a0, transparent),
+      linear-gradient(to top, #071512, #071512e6 31%, transparent 80%);
+  }
+  .service { padding: 1.35rem; gap: .4rem; }
+  .service svg { position: absolute; top: 1rem; right: 1rem; filter: drop-shadow(0 0 .35rem #000); color: white; }
+}
+@media (max-width: 480px) {
+  .links { justify-content: center; }
+  .links :global(.action-button) { width: 100%; }
+  .reach h2 { font-size: 10.2vw; }
+  .outcome { font-size: 8vw; }
+  .outcome span { font-size: 16.8vw; }
+  .label { margin-bottom: 1.25rem; }
+}
+@media print {
+  .valley, .founder, .review, .work, .practice, .reach { background: white; }
+}

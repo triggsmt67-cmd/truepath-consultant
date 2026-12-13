@@ -1,4 +1,5 @@
 import "server-only";
+import { reviseBusinessHubGuide } from "./business-hub-guide";
 
 const DEFAULT_WORDPRESS_API_URL = "https://admin.truepath406.com";
 const POSTS_PER_PAGE = 100;
@@ -33,6 +34,7 @@ export interface AiOverviewsData {
 export interface PostNode {
   id: string;
   title: string;
+  searchTitle?: string;
   slug: string;
   date: string;
   modified?: string | null;
@@ -105,6 +107,13 @@ export async function fetchGraphQL<T>(
   return result.data;
 }
 
+// WPGraphQL provides GMT timestamps without a suffix. Keep the same UTC
+// instant across visible dates, metadata, article markup and the sitemap.
+function publishedPost(post: PostNode): PostNode {
+  const utc = (date: string) => new Date(/(Z|[+-]\d\d:\d\d)$/i.test(date) ? date : date + "Z").toISOString();
+  return reviseBusinessHubGuide({ ...post, date: utc(post.date), modified: post.modified ? utc(post.modified) : null });
+}
+
 export async function getAllPosts(): Promise<PostNode[]> {
   const query = `
     query GetAllPosts($after: String) {
@@ -117,8 +126,8 @@ export async function getAllPosts(): Promise<PostNode[]> {
           id
           title
           slug
-          date
-          modified
+          date: dateGmt
+          modified: modifiedGmt
           excerpt
           featuredImage {
             node {
@@ -137,7 +146,7 @@ export async function getAllPosts(): Promise<PostNode[]> {
 
   do {
     const data: PostsPage = await fetchGraphQL<PostsPage>(query, { after });
-    posts.push(...data.posts.nodes);
+    posts.push(...data.posts.nodes.map(publishedPost));
 
     if (!data.posts.pageInfo.hasNextPage) {
       break;
@@ -207,8 +216,8 @@ export async function getPostBySlug(slug: string): Promise<PostNode | null> {
         id
         title
         slug
-        date
-        modified
+        date: dateGmt
+        modified: modifiedGmt
         content
         excerpt
         featuredImage {
@@ -229,5 +238,5 @@ export async function getPostBySlug(slug: string): Promise<PostNode | null> {
   `;
 
   const data = await fetchGraphQL<{ post: PostNode | null }>(query, { slug });
-  return data.post ?? null;
+  return data.post ? publishedPost(data.post) : null;
 }

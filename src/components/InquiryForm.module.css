@@ -1,0 +1,62 @@
+.form { display: grid; gap: 1.4rem; position: relative; }
+.field { display: grid; gap: .25rem; min-width: 0; }
+.field span {
+  color: var(--color-muted-text);
+  font-size: .78rem;
+  letter-spacing: .09em;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.field small { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+.field:focus-within span { color: var(--color-primary); }
+.field :is(input, textarea) {
+  padding: .65rem 0;
+  font-size: 1rem;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-muted-text) 60%, transparent);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field :is(input,textarea)::placeholder { color: #b6c5bf; }
+.field textarea { min-height: 4.5rem; resize: vertical; }
+.field :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 1px var(--color-primary);
+}
+.extras summary {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  cursor: pointer;
+  font-size: .93rem;
+  color: var(--color-muted-text);
+}
+.extras summary:hover { color: var(--color-primary); }
+.extras summary svg { transition: transform .2s; }
+.extras[open] svg { transform: rotate(45deg); }
+.choices { display: flex; flex-wrap: wrap; gap: .55rem; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.choices span {
+  display: block;
+  font-size: .9rem;
+  line-height: 1.4;
+  padding: .7rem .95rem;
+  border: 1px solid #8ca49a;
+  border-radius: 2rem;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.choices label:hover span { border-color: var(--color-primary); }
+.choices input:checked + span { background: var(--color-primary); color: var(--color-background); border-color: transparent; }
+.choices input:focus-visible + span { outline: 2px solid var(--color-foreground); outline-offset: 3px; }
+.confirmation { padding: 2rem 1.5rem; border-left: 2px solid var(--color-primary); background: color-mix(in srgb, var(--color-background) 35%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation { animation: arrive .36s ease-out; }
+  @keyframes arrive { from { transform: translateY(.4rem); opacity: .35; } }
+}
+@media (scripting: none) {
+  .form > :not(noscript) { display: none; }
+}

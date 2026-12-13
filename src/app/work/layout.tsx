@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "My Work",
-  description: "Case studies showing how True Path Digital helps service businesses fix demand leaks through practical website and marketing improvements.",
+  title: "Marketing & Website Case Studies",
+  description: "See how local listings, service pages and online ordering changed for two Missoula auto shops, a Great Falls HVAC company and a manufacturer.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
-    title: "My Work | True Path Digital",
-    description: "Real case studies showing how I help service businesses fix demand leaks and drive revenue.",
+    title: "Marketing & Website Case Studies | True Path Digital",
+    description: "See how local listings, service pages and online ordering changed for two Missoula auto shops, a Great Falls HVAC company and a manufacturer.",
     url: "https://truepath406.com/work",
     type: "website",
-    images: [{ url: "/images/decision-partner-final.jpg", width: 1200, height: 630, alt: "True Path Digital case studies and results" }],
+    images: [{ url: "/images/great-falls-heating-air.webp", width: 1280, height: 720, alt: "Great Falls Heating and Air website by True Path Digital" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "My Work | True Path Digital",
-    description: "Real case studies showing how I help service businesses fix demand leaks and drive revenue.",
-    images: ["/images/decision-partner-final.jpg"],
+    title: "Marketing & Website Case Studies | True Path Digital",
+    description: "See how local listings, service pages and online ordering changed for two Missoula auto shops, a Great Falls HVAC company and a manufacturer.",
+    images: ["/images/great-falls-heating-air.webp"],
   },
 };
 

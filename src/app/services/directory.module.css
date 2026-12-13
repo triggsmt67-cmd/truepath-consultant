@@ -1,0 +1,68 @@
+.directory {
+  display: grid;
+  align-items: center;
+  padding-top: clamp(8rem, 10vw, 10rem);
+}
+.scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 27rem;
+  padding-bottom: 3.5rem;
+}
+.media { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.media::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -10;
+  background: linear-gradient(#061412b3, #06141221 27%, #061412bf 64%, var(--pine));
+}
+@media (min-width: 64rem) {
+  .directory { grid-template-columns: 4fr 5fr; gap: var(--column-gap); }
+  .scene { min-height: 0; align-self: stretch; padding-bottom: 6rem; }
+  .media { width: 50%; }
+  .media::after {
+    background:
+      linear-gradient(90deg, transparent 68%, var(--pine)),
+      linear-gradient(#061412ce, transparent 32%, #061412db 72%, var(--pine) 98%);
+  }
+}
+@media (max-width: 63.999rem) {
+  .scene {
+    position: relative;
+    min-height: clamp(14rem, 40vh, 23rem);
+    padding-bottom: 2.5rem;
+  }
+  .media {
+    inset: -10rem auto 0 50%;
+    translate: -50% 0;
+    height: calc(100% + 10rem);
+    width: 100vw;
+  }
+}
+
+/* The same links work without hover. Only large, precise pointers need the extra images. */
+.preview { display: none; }
+@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .preview {
+    display: block;
+    object-fit: cover;
+    opacity: 0;
+    z-index: -15;
+    transform: scale(1.025);
+    transition: opacity .36s ease, transform .65s ease-out;
+  }
+
+  .preview[data-scene="google"] { object-position: 67% 50%; }
+  .preview[data-scene="response"] { object-position: 65% 50%; }
+  .preview[data-scene="profile"] { object-position: 24% 50%; }
+
+  .directory:has(a[data-scene="google"]:is(:hover, :focus-visible)) .preview[data-scene="google"],
+  .directory:has(a[data-scene="website"]:is(:hover, :focus-visible)) .preview[data-scene="website"],
+  .directory:has(a[data-scene="response"]:is(:hover, :focus-visible)) .preview[data-scene="response"],
+  .directory:has(a[data-scene="profile"]:is(:hover, :focus-visible)) .preview[data-scene="profile"] {
+    opacity: 1;
+    transform: none;
+  }
+}

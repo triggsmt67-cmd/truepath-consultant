@@ -1,58 +1,34 @@
 # True Path Digital
 
-> True Path Digital helps owner-operated local service businesses find and fix the gaps between their marketing visibility, customer trust, lead response systems, and booked work.
+> Trevor Riggs helps owner-operated service businesses in Montana check how customers find them, reach them and book work.
 
-## About
+## Contact and location
 
-True Path Digital is a service-area consulting practice based in Lolo, Montana, founded by Trevor Riggs. Its primary focus is owner-operated local service businesses — trade contractors, HVAC companies, plumbers, electricians, roofers, custom builders, auto repair shops, and similar field-service operators.
-
-The business does not sell generic marketing retainers. It diagnoses specific problems in a company's marketing, website, Google visibility, and lead handling — then provides focused implementation to fix them.
-
-## Contact
-
-- Website: https://truepath406.com
-- Email: trevor@truepath406.com
-- Phone: +1-406-880-6992
-- Location: Lolo, Montana (service-area business; meetings at the client's business or online, by appointment)
-- Hours: Monday–Friday, 9:00 a.m.–5:00 p.m. Mountain Time; closed Saturday and Sunday
-- On-site consulting: Lolo, Missoula, Hamilton, and Polson
-- Remote consulting: across Montana, including Kalispell; travel beyond the local service area by arrangement
+- [About Trevor Riggs](https://truepath406.com/#credibility) · Founder, True Path Digital
+- Based in Lolo, Montana. On-site meetings by appointment in Lolo, Missoula, Hamilton and Polson. Remote consulting across Montana, including Kalispell. Travel elsewhere by arrangement.
+- Monday through Friday, 9 a.m. to 5 p.m. Mountain Time. Closed Saturday and Sunday.
+- trevor@truepath406.com · +1-406-880-6992
+- [Request a 15-minute call](https://truepath406.com/#contact)
 
 ## Services
 
-### [Google Business Profile Optimization](https://truepath406.com/services/google-profile)
+- [Marketing consulting in Missoula](https://truepath406.com/missoula) · Trevor Riggs meets owners at their businesses by appointment. Includes a local search comparison and a worksheet for checking ten inquiries.
+- [Under the Hood Marketing Audit](https://truepath406.com/marketing-audit) · $750 flat fee. Written findings, a comparison with three local competitors, a review call and a prioritized 90-day plan. Implementation is separate.
+- [All marketing services](https://truepath406.com/services)
+- [Google Business Profile and local search](https://truepath406.com/services/google-profile) · Categories, service areas, reviews and accurate contact details.
+- [Website design and repair](https://truepath406.com/services/website-builds) · Focused repairs, restructuring and complete website builds.
+- [Missed calls and estimate follow-up](https://truepath406.com/services/lead-response) · Callback assignments, form inquiries and follow-up on open estimates.
+- [ChatGPT Business Profile help](https://truepath406.com/services/chatgpt-business-profile) · Independent help checking eligibility and preparing business details for supported setup options.
 
-I help local service businesses clean up, strengthen, and better manage their Google Business Profiles so they appear in Google Maps results and convert more local searches into phone calls.
+## Case studies
 
-### [Website Design and Conversion Repair](https://truepath406.com/services/website-builds)
+- [Great Falls Heating and Air](https://truepath406.com/work#great-falls-heating-air) · Service requests and equipment buying guides.
+- [Benchmark Automotive Service](https://truepath406.com/work#benchmark-automotive-service) · Local listing corrections, repair pages and separate reports on Google profile activity and search visibility.
+- [United Formulas](https://truepath406.com/work#united-formulas) · Online ordering and product help.
+- [Accurate Auto Repair](https://truepath406.com/work#accurate-auto-repair) · Outdated addresses and phone numbers across local directories.
 
-I build and repair websites for local service businesses that turn more visitors into calls, estimates, and booked work. No templates. No filler pages. Every page exists to solve a real business problem.
+## Guides and tools
 
-### [Lead Response and Follow-Up Systems](https://truepath406.com/services/lead-response)
-
-I help local service businesses build simple lead response and follow-up systems so inquiries are acknowledged, tracked, assigned, and followed up — without adding unnecessary software or administrative work.
-
-## Diagnostic Service
-
-### The Under the Hood Audit ($750)
-
-A structured diagnostic review of a service business's website, Google Business Profile, online reputation, local search visibility, and lead response process. The audit identifies where the business is losing potential customers and provides prioritized, actionable recommendations.
-
-## Content
-
-Blog and field notes with practical marketing insights for trade contractors and service business owners:
-
-- [Insights and Field Notes](https://truepath406.com/insights)
-
-## Case Studies
-
-Real examples of demand leak repairs and business results:
-
-- [Benchmark Automotive Service](https://truepath406.com/work#benchmark-automotive-service): a new auto repair business that now receives calls from Google and its website every day.
-- [Accurate Auto Repair](https://truepath406.com/work#accurate-auto-repair): corrected nearly 20 years of inconsistent online information and generated 30% more calls.
-- [United Formulas](https://truepath406.com/work#united-formulas): proof that the same diagnostic approach also works outside the trades; the e-commerce rebuild produced an approximately 200% increase in customer retention.
-
-## Discovery
-
+- [Articles and field notes](https://truepath406.com/insights)
+- [Free Marketing Checkup](https://truepath406.com/checkup) · Seven questions for owners reviewing their marketing agency’s work.
 - [XML sitemap](https://truepath406.com/sitemap.xml)
-- [Case study collection](https://truepath406.com/work)

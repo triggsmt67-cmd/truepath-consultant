@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Button from "@/components/Button";
 import styles from "./checkup.module.css";
 import { questions, choices, getCheckupReport, type Answer } from "@/lib/marketing-checkup";
@@ -48,8 +48,11 @@ export default function Checkup() {
     <>
       <form ref={formRef} onSubmit={showResults} noValidate>
         <div className={styles.worksheetTop}>
-          <h2 className="font-serif text-3xl">Seven things to look at.</h2>
+          <h2 className="font-serif text-3xl">Seven questions to check your marketing agency’s work</h2>
           <p className={styles.screenOnly} aria-live="polite">{answered} of 7 answered</p>
+        </div>
+        <div className={styles.meter} aria-hidden="true">
+          {questions.map((q, i) => <span key={q.title} data-done={Boolean(answers[i])} />)}
         </div>
         <p className={styles.instructions}>Choose one answer for each question. Your answers stay in this page’s memory unless you choose to email them. Reloading or resetting clears this page. No customer details or financial figures needed.</p>
         {questions.map((question, index) => {
@@ -122,7 +125,7 @@ export default function Checkup() {
             </li>)}
           </ol>
           <div className={styles.conversation}>
-            <h3>Make the conversation count.</h3>
+            <h3>Who will do what before the next review?</h3>
             <p>Choose one item to discuss first. Agree on who will take the next step, when you will review it, and what information you will look at together.</p>
           </div>
           <div className={styles.printControls}>
@@ -131,7 +134,10 @@ export default function Checkup() {
           </div>
           <EmailResults answers={questions.map((_, index) => answers[index]!)} />
           <div className={styles.contact}>
-            <h3><Link href="/#contact">Want a second set of eyes on this?</Link></h3>
+            <h3><Link href="/#contact">Talk through your results with Trevor</Link></h3>
+            <p className="mt-4">Want me to review your website, Google listing and follow-up?{" "}
+              <Link href="/marketing-audit" className="underline underline-offset-4">See what the $750 marketing audit includes</Link>.
+            </p>
           </div>
         </section>
       )}

@@ -15,8 +15,8 @@ export function renderCheckupEmail(answers: Answer[]) {
     `${report.startLabel.toUpperCase()}: ${report.start.topic}\n${report.startReason}\n${report.start.next}`,
     "YOUR ANSWERS & NEXT STEPS",
     ...report.items.map((item) => `${String(item.number).padStart(2, "0")}. ${item.topic}\n${item.title}\nYour answer: ${item.answer} - ${item.label}\n\nNext step: ${item.next}\n\nWhat to review: ${item.evidence}\n\nAsk your agency: ${item.ask}`),
-    "MAKE THE CONVERSATION COUNT\nChoose one item to discuss first. Agree on who will take the next step, when you will review it, and what information you will look at together.",
-    "Want a second set of eyes on this? https://truepath406.com/#contact",
+    "WHO WILL DO WHAT BEFORE THE NEXT REVIEW?\nChoose one item to discuss first. Agree on who will take the next step, when you will review it, and what information you will look at together.",
+    "Talk through your results with Trevor https://truepath406.com/#contact",
     "You requested this copy from True Path. This does not sign you up for marketing emails.",
   ].join("\n\n");
   const cards = report.items.map((item) => {
@@ -61,11 +61,11 @@ export function renderCheckupEmail(answers: Answer[]) {
 <tr><td class="report-pad" style="padding:28px 38px 0"><p style="${labelStyle};margin-bottom:0">Your answers &amp; next steps</p></td></tr>
 ${cards}
 <tr><td class="report-pad" style="padding:30px 38px;background-color:${colors.paper}">
-  <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.2;font-weight:normal;color:${colors.ink};margin:0 0 14px">Make the conversation count.</h2>
+  <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.2;font-weight:normal;color:${colors.ink};margin:0 0 14px">Who will do what before the next review?</h2>
   <p style="${paragraph}">Choose one item to discuss first. Agree on who will take the next step, when you will review it, and what information you will look at together.</p>
 </td></tr>
 <tr><td class="report-pad" style="padding:30px 38px 34px;background-color:${colors.ink}">
-  <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.25;font-weight:normal;color:${colors.paper};margin:0 0 20px">Want a second set of eyes on this?</h2>
+  <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.25;font-weight:normal;color:${colors.paper};margin:0 0 20px">Talk through your results with Trevor</h2>
   <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background-color:${colors.paper};mso-padding-alt:14px 22px"><a href="https://truepath406.com/#contact" style="display:inline-block;padding:14px 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;line-height:1.4;color:${colors.ink};text-decoration:none">Contact True Path &rarr;</a></td></tr></table>
 </td></tr>
 <tr><td class="report-pad" style="padding:24px 38px;background-color:${colors.paper}">

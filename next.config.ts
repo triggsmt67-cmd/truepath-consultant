@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/solutions",
-        destination: "/#services",
+        destination: "/services",
         permanent: true,
       },
       {
@@ -76,12 +76,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/solutions/demand-audit",
-        destination: "/#audit",
+        destination: "/marketing-audit",
         permanent: true,
       },
       {
         source: "/trust-calculator",
-        destination: "/#audit",
+        destination: "/marketing-audit",
         permanent: true,
       },
     ];

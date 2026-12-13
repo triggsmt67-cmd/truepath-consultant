@@ -1,3 +1,6 @@
+import PageSchema from "@/components/PageSchema";
+import { ArrowDown } from "lucide-react";
+import { MountainHeading, Ridgeline, Road } from "@/components/Landscape";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -28,19 +31,22 @@ export const metadata: Metadata = {
 export default function CheckupPage() {
   return (
     <div className={styles.page}>
+      <PageSchema path="/checkup" name="Free Marketing Checkup" description={description} free />
       <a href="#checkup" className={styles.skip}>Skip to worksheet</a>
-      <div className={styles.siteChrome}><Header /></div>
-      <main id="checkup" className={styles.main}>
-        <div className={styles.intro}>
-          <p className={styles.eyebrow}>Free worksheet / Service Business Marketing Checkup</p>
-          <h1>Are your leads worth following up on?</h1>
-          <p className={styles.audience}>For plumbers, HVAC contractors, electricians, and other service businesses.</p>
-          <p className={styles.lede}>{description}</p>
-          <p className={styles.note}>This is a first-pass check, not a complete audit or a verdict on an agency.</p>
-        </div>
-        <Checkup />
+      <div className={styles.siteChrome}><Header overHero /></div>
+      <main className="montana">
+        <MountainHeading label="Free marketing checkup" title={<>What are you getting <em>from your agency?</em></>}>
+          <p>{description}</p>
+          <p className={styles.note}>See your results without entering an email address.</p>
+          <a className="action-button mt-6 text-base print:hidden" href="#checkup">Start the checkup <ArrowDown size={17} aria-hidden="true" /></a>
+        </MountainHeading>
+        <section id="checkup" tabIndex={-1} className="stretch paper mist scroll-mt-20 pt-12">
+          <Road bend="river" />
+          <div className={styles.main}><Checkup /></div>
+          <Ridgeline horizon="pine" />
+        </section>
       </main>
-      <div className={styles.siteChrome}><Footer /></div>
+      <div className={styles.siteChrome}><Footer compact /></div>
     </div>
   );
 }

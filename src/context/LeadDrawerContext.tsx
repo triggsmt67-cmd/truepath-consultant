@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useState, useCallback } from "react";
 
 interface LeadDrawerContextType {
   isOpen: boolean;
@@ -13,8 +13,8 @@ const LeadDrawerContext = createContext<LeadDrawerContextType | undefined>(undef
 export function LeadDrawerProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openDrawer = () => setIsOpen(true);
-  const closeDrawer = () => setIsOpen(false);
+  const openDrawer = useCallback(() => setIsOpen(true), []);
+  const closeDrawer = useCallback(() => setIsOpen(false), []);
 
   return (
     <LeadDrawerContext.Provider value={{ isOpen, openDrawer, closeDrawer }}>

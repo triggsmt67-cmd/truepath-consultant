@@ -1,13 +1,18 @@
+import { articleIllustration, articleImageSizes, publicArticleImage } from "@/lib/article-image";
+import { articleNextStep } from "@/lib/inquiry-topics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Button from "@/components/Button";
-import DrawerButton from "@/components/DrawerButton";
-import Link from "next/link";
+import { ReviewInvite } from "@/components/ServiceSections";
+import { MountainSky, RangeLabel, Ridgeline, Road } from "@/components/Landscape";
+import Link from "@/components/SiteLink";
 import Image from "next/image";
 import { getPostBySlug, getAllPosts, getPostSeoTitle } from "@/lib/wordpress";
-import { sanitizeWordPressHtml } from "@/lib/wordpress-content";
-import { serializeJsonLd } from "@/lib/json-ld";
-import { ArrowLeft, Calendar, Zap } from "lucide-react";
+import { articleInvitation, sanitizeWordPressHtml } from "@/lib/wordpress-content";
+import { guideLabels, relatedArticles } from "@/lib/related-articles";
+import PageSchema from "@/components/PageSchema";
+import { founder, organization, origin } from "@/lib/site-identity";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -72,10 +77,10 @@ export async function generateMetadata({
     };
   }
 
-  const seoTitle = await getPostSeoTitle(post.slug);
+  const seoTitle = post.searchTitle || await getPostSeoTitle(post.slug);
   const cleanDescription = createMetaDescription(post.excerpt);
 
-  const imageUrl = post.featuredImage?.node?.sourceUrl;
+  const imageUrl = publicArticleImage(post.featuredImage?.node?.sourceUrl);
 
   return {
     title: {
@@ -93,14 +98,14 @@ export async function generateMetadata({
       url: `https://truepath406.com/insights/${post.slug}`,
       publishedTime: post.date,
       modifiedTime: post.modified || post.date,
-      authors: ["Trevor Riggs"],
-      ...(imageUrl ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }] } : {})
+      authors: [founder.url],
+      images: [{ url: imageUrl, alt: post.featuredImage?.node?.altText || post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: cleanDescription,
-      ...(imageUrl ? { images: [imageUrl] } : {})
+      images: [imageUrl],
     }
   };
 }
@@ -109,6 +114,7 @@ function formatDate(dateString: string): string {
   if (!dateString) return "";
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
+    timeZone: "UTC",
     month: "long",
     day: "numeric",
     year: "numeric"
@@ -166,7 +172,7 @@ export default async function SingleInsightPage({
 
   // Extract AI Overviews ACF data
   const aiData = post.aiOverviews?.ai_overviews;
-  const quickAnswer = aiData?.ai_quick_answer;
+  const quickAnswer = aiData?.ai_quick_answer?.trim();
   const faqs = parseFaqs(aiData?.ai_faqs);
   const takeaways = aiData?.ai_takeaways
     ? aiData.ai_takeaways
@@ -175,159 +181,98 @@ export default async function SingleInsightPage({
         .filter(Boolean)
     : [];
 
-  const articleSchema = {
-    "@context": "https://schema.org",
+  const words = (post.content || "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).length;
+  const articleHtml = sanitizeWordPressHtml(post.content || "", post.slug, post.title, articleIllustration);
+  const nextStep = articleNextStep(post.slug);
+  const suggestions = relatedArticles[post.slug] ?? [];
+  const nextReads = suggestions.filter(
+    (slug) => slug !== post.slug && !articleHtml.includes(`href="/insights/${slug}"`),
+  );
+  const minutes = Math.max(1, Math.round(words / 220));
+  const path = "/insights/" + post.slug;
+  const url = origin + path;
+  const image = publicArticleImage(imageUrl);
+  const selectors = [
+    ...(quickAnswer ? ["[data-ai-speakable='quick-answer']"] : []),
+    ...(takeaways.length ? ["[data-ai-speakable='takeaways']"] : []),
+  ];
+  const article = {
     "@type": "BlogPosting",
-    "@id": `https://truepath406.com/insights/${post.slug}#article`,
+    "@id": url + "#article",
     headline: post.title,
     description: cleanDescription,
-    url: `https://truepath406.com/insights/${post.slug}`,
+    url,
     inLanguage: "en-US",
     datePublished: post.date,
     dateModified: post.modified || post.date,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://truepath406.com/insights/${post.slug}`,
-      url: `https://truepath406.com/insights/${post.slug}`,
-    },
-    isPartOf: {
-      "@id": "https://truepath406.com/insights#blog",
-    },
-    author: {
-      "@id": "https://truepath406.com/#trevor-riggs",
-    },
-    publisher: {
-      "@id": "https://truepath406.com/#business",
-    },
-    ...(imageUrl ? { image: [imageUrl] } : {}),
-    ...(takeaways.length > 0 ? { abstract: takeaways.join(". ") + "." } : {}),
-    ...(quickAnswer ? {
-      speakable: {
-        "@type": "SpeakableSpecification",
-        cssSelector: ["[data-ai-speakable='quick-answer']", "[data-ai-speakable='takeaways']"],
-      },
-    } : {}),
+    mainEntityOfPage: { "@id": url + "#webpage" },
+    isPartOf: { "@type": "Blog", "@id": origin + "/insights#blog", url: origin + "/insights" },
+    author: { "@id": founder["@id"] },
+    publisher: { "@id": organization["@id"] },
+    image: [image],
+    abstract: quickAnswer || takeaways.join(" ") || undefined,
+    speakable: selectors.length ? {
+      "@type": "SpeakableSpecification",
+      cssSelector: selectors,
+    } : undefined,
   };
-
-  // BreadcrumbList structured data
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://truepath406.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Insights",
-        "item": "https://truepath406.com/insights"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": post.title,
-        "item": `https://truepath406.com/insights/${post.slug}`
-      }
-    ]
-  };
-
-  // FAQPage structured data for SEO
-  const faqSchema = faqs.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map((faq) => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  } : null;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
-      {faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-        />
-      )}
+      <PageSchema path={path} name={post.title} description={cleanDescription} entity={article}
+        image={image} modified={article.dateModified} parent={{ href: "/insights", name: "Articles" }}
+        questions={faqs.map(({ question, answer }) => ({ name: question, acceptedAnswer: { text: answer } }))} />
       <div className="noise-overlay" style={{ width: "100%" }} />
-      <Header />
-      <main className="flex-1 w-full overflow-hidden pt-32 relative z-10" data-ai-content="article" data-ai-slug={post.slug}>
-        
-        {/* Article Header */}
-        <section className="px-6 py-12 md:px-12 md:py-16 border-b border-muted-border bg-background">
-          <div className="mx-auto w-full max-w-4xl">
-            <Link 
-              href="/insights" 
-              className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:opacity-80 transition-opacity mb-8"
-            >
-              <ArrowLeft className="w-4 h-4" /> Back to Insights
-            </Link>
-            
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-text uppercase tracking-widest font-medium mb-6">
-              <Calendar className="w-4 h-4 text-primary" />
-              <span>Published {formatDate(post.date)}</span>
-              <span aria-hidden="true" className="text-muted-border">/</span>
-              <span>
-                By{" "}
-                <Link
-                  href="/#credibility"
-                  rel="author"
-                  className="text-foreground hover:text-primary transition-colors"
-                >
-                  Trevor Riggs
+      <Header overHero />
+      <main className="montana" data-ai-content="article" data-ai-slug={post.slug}>
+        <section className="stretch twilight pt-30 md:pt-40">
+          {!imageUrl && <MountainSky />}
+          <Road bend="pass" />
+          <div className={imageUrl ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-[var(--column-gap)]" : "max-w-3xl"}>
+            <div className="min-w-0">
+              <RangeLabel>
+                <Link href="/insights" className="group inline-flex items-center gap-2 hover:text-primary">
+                  <ArrowLeft aria-hidden="true" size={16} className="motion-safe:transition-transform group-hover:-translate-x-1" />
+                  All articles
                 </Link>
-                {" "}· Founder
-              </span>
+              </RangeLabel>
+              <h1 className={`font-serif leading-[1.08] font-medium tracking-tight text-balance [overflow-wrap:anywhere] ${post.title.length > 74 ? "text-[clamp(2.1rem,3.6vw,3.75rem)]" : "text-[clamp(2.35rem,4.3vw,4.4rem)]"}`}>
+                {post.title}
+              </h1>
+              <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-text">
+                <a href="#author-bio" rel="author" className="font-medium text-primary hover:underline underline-offset-4">Trevor Riggs</a>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.modified && post.modified.slice(0, 10) > post.date.slice(0, 10) && (
+                  <time dateTime={post.modified}>Updated {formatDate(post.modified)}</time>
+                )}
+                <span>{minutes} min read</span>
+              </p>
             </div>
-
-            <h1 className="font-serif font-medium text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.1] tracking-tight text-foreground">
-              {post.title}
-            </h1>
-          </div>
-        </section>
-
-        {/* Article Body */}
-        <section className="px-6 py-16 md:px-12 md:py-24">
-          <div className="mx-auto w-full max-w-3xl">
-            
-            {post.featuredImage?.node?.sourceUrl && (
-              <div className="mb-12 relative aspect-video overflow-hidden border border-muted-border bg-surface-alt">
-                <Image 
-                  src={post.featuredImage.node.sourceUrl} 
-                  alt={post.featuredImage.node.altText || post.title}
-                  title={post.featuredImage.node.altText || post.title}
+            {imageUrl && (
+              <div className="relative aspect-video overflow-hidden bg-surface shadow-2xl">
+                <Image
+                  src={imageUrl}
+                  alt={post.featuredImage?.node?.altText || post.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  priority
-                  className="w-full h-full object-cover"
+                  sizes={articleImageSizes}
+                  loading="eager"
+                  fetchPriority="high"
+                  className="object-cover"
                 />
               </div>
             )}
-
-            {/* Quick Answer Card */}
+          </div>
+          <Ridgeline horizon="mist" />
+        </section>
+        <section className="paper mist stretch pt-12 md:pt-16">
+          <Road bend="valley" />
+          <article className="mx-auto w-full max-w-3xl">
             {quickAnswer && (
-              <div className="mb-12 border border-muted-border bg-surface-alt p-6 md:p-8" data-ai-speakable="quick-answer">
+              <div className="mb-10 border-b border-muted-border pb-9" data-ai-speakable="quick-answer">
                 <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-3 flex items-center gap-2">
-                  <Zap className="w-4 h-4" />
                   Quick Answer
                 </h2>
-                <div className="text-lg text-foreground font-medium leading-relaxed space-y-4">
+                <div className="font-serif text-[clamp(1.45rem,2vw,1.875rem)] leading-snug tracking-tight text-pretty space-y-4">
                   {quickAnswer.split(/\r?\n\r?\n/).map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>
                   ))}
@@ -337,9 +282,8 @@ export default async function SingleInsightPage({
 
             {/* Key Takeaways */}
             {takeaways.length > 0 && (
-              <div className="mb-12 border-l-4 border-primary bg-surface-alt p-6 md:p-8" data-ai-speakable="takeaways">
+              <div className="mb-12 border-l-2 border-primary pl-6 md:pl-8" data-ai-speakable="takeaways">
                 <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-4 flex items-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.855z"/></svg>
                   Key Takeaways
                 </h2>
                 <ul className="space-y-3">
@@ -354,47 +298,58 @@ export default async function SingleInsightPage({
             )}
 
             <div 
-              className="article-content text-foreground text-lg leading-relaxed space-y-6"
+              className="article-content text-foreground text-[1.075rem] md:text-lg leading-[1.8] space-y-6"
               data-ai-main-content="true"
-              dangerouslySetInnerHTML={{
-                __html: sanitizeWordPressHtml(
-                  post.content || "",
-                  post.slug,
-                  post.title,
-                ),
-              }}
+              dangerouslySetInnerHTML={{ __html: articleHtml }}
             />
 
+            {post.slug === "google-profile-is-killing-your-local-visibility" && (
+              <p className="mt-8 border-l-2 border-primary pl-5 text-lg leading-relaxed">
+                Run a business in Missoula? <Link href="/missoula" className="text-primary underline underline-offset-4">See how I work with local owners</Link> to compare what shows up on Google with what actually gets booked.
+              </p>
+            )}
             {/* FAQ Section */}
             {faqs.length > 0 && (
-              <section className="mt-20 pt-16 border-t border-muted-border">
+              <section className="mt-14 pt-10 border-t border-muted-border">
                 <h2 className="font-serif text-3xl font-medium text-foreground mb-8 tracking-tight">
-                  Frequently Asked Questions
+                  Common questions
                 </h2>
-                <div className="space-y-6">
+                <div className="border-t border-muted-border">
                   {faqs.map((faq, i) => (
-                    <div
-                      key={i}
-                      className="border border-muted-border bg-surface-alt p-6 md:p-8"
-                    >
-                      <h3 className="text-xl font-semibold text-foreground mb-3">
-                        {faq.question}
-                      </h3>
-                      <p className="text-lg text-muted-text leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
+                    <details key={i} className="group border-b border-muted-border py-5">
+                      <summary className="cursor-pointer text-lg font-medium marker:text-primary group-open:text-primary">{faq.question}</summary>
+                      <p className="mt-3 leading-relaxed text-muted-text">{faq.answer}</p>
+                    </details>
                   ))}
                 </div>
               </section>
             )}
 
+            {nextReads.length > 0 && (
+              <nav aria-labelledby="related-reading" className="mt-12 border-t border-muted-border pt-8">
+                <h2 id="related-reading" className="font-serif text-3xl font-medium tracking-tight mb-3">
+                  Related reading
+                </h2>
+                <ul className="divide-y divide-muted-border">
+                  {nextReads.map((slug) => (
+                    <li key={slug}>
+                      <Link href={`/insights/${slug}`} className="group flex items-center justify-between gap-6 py-4 font-medium text-primary hover:underline underline-offset-4">
+                        {guideLabels[slug]}
+                        <ArrowRight aria-hidden="true" className="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+
             {/* Author Bio */}
             <section
+              id="author-bio"
               aria-labelledby="author-bio-heading"
-              className="mt-20 border-y border-muted-border py-10"
+              className="mt-12 scroll-mt-24 border-t border-muted-border pt-8"
             >
-              <div className="flex items-start gap-6 md:gap-8">
+              <div className="flex flex-col sm:flex-row items-start gap-5 md:gap-8">
                 <Image
                   src="/images/trevor-riggs-author.webp"
                   alt="Trevor Riggs, founder of True Path Digital"
@@ -414,41 +369,26 @@ export default async function SingleInsightPage({
                     Trevor Riggs
                   </h2>
                   <p className="mt-2 text-base leading-relaxed text-muted-text">
-                    Trevor is the founder of True Path Digital. He helps
-                    owner-operated service businesses find the gaps between
-                    visibility, customer trust, lead response, and booked work.
+                    Trevor runs True Path Digital in Lolo, Montana. He helps service business owners figure out why calls and estimates aren’t turning into booked work.
+                    {" "}<Link href="/#credibility" className="text-primary underline underline-offset-4">See how Trevor works</Link>
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* End of Article Conversion Box */}
-            <div className="mt-20 border-2 border-primary/30 bg-surface-alt p-8 md:p-12 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl -mr-16 -mt-16 pointer-events-none" />
-              
-              <div className="text-xs font-medium uppercase tracking-widest text-primary mb-3">
-                Get Help With Your Marketing
-              </div>
-              
-              <h3 className="font-serif text-2xl md:text-3xl font-medium text-foreground mb-4 leading-tight">
-                Tired of losing jobs to missed calls and cold estimates?
-              </h3>
-              
-              <p className="text-muted-text text-base leading-relaxed mb-8 max-w-xl">
-                Request a short call to talk through what’s happening in your business, or see what’s included in the Under the Hood Audit.
-              </p>
-              
-              <div className="flex flex-wrap gap-4">
-                <DrawerButton variant="primary">Request a 15-Minute Call</DrawerButton>
-                <Button href="/#audit" variant="secondary">See What the $750 Audit Covers</Button>
-              </div>
-            </div>
-
-          </div>
+          </article>
+          <Ridgeline horizon="dusk" />
         </section>
-
+        <ReviewInvite
+          title={articleInvitation(post.slug)}
+          action="Request a 15-Minute Call"
+          showByline={false}
+          secondary={<Button href={nextStep.href} variant="secondary">{nextStep.name}</Button>}
+        >
+          Tell me what you’ve tried. I’ll email you to set up a 15-minute call, and we’ll work through one example together.
+        </ReviewInvite>
       </main>
-      <Footer />
+      <Footer compact />
     </>
   );
 }

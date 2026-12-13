@@ -1,0 +1,97 @@
+.stack {
+  position: relative;
+  width: 96%;
+  max-width: 33rem;
+  margin-inline: auto;
+  isolation: isolate;
+  color: #1b3633;
+  font-size: clamp(1rem, 1.15vw, 1.075rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.stack::before, .stack::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1% -1% 1% 1%;
+  background: #c1cfc4;
+  rotate: 3.75deg;
+  box-shadow: 0 1.5rem 3rem #050d1540;
+}
+.stack::after {
+  inset: 1% 0 0;
+  rotate: 1.8deg;
+  background: #dfe6dd;
+}
+.sheet {
+  position: relative;
+  rotate: -.9deg;
+  background: linear-gradient(120deg, #fafbf6, #f1f4ec);
+  box-shadow: 0 .25rem 1.5rem #07182529;
+  padding: .5rem clamp(1.4rem, 3vw, 3rem);
+  --color-primary: #8d3e19;
+}
+.mast, .controls {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+.mast {
+  padding-block: 1rem;
+  border-bottom: 1px solid #27454150;
+  font: 500 clamp(1.22rem, 1.6vw, 1.48rem)/1.15 var(--font-newsreader), serif;
+  letter-spacing: -.024em;
+}
+.mast svg { width: 3rem; height: auto; color: var(--color-primary); }
+.subject, .detail {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+/* Stack all pages in one grid cell so turning the page never moves the controls. */
+.pages { display: grid; padding-block: 1.4em; }
+.page { grid-area: 1 / 1; display: flex; flex-direction: column; }
+.page[aria-hidden="true"] { visibility: hidden; }
+.finding {
+  margin-block: .625rem .8rem;
+  font: 500 clamp(1.9rem, 2.7vw, 2.45rem)/1.035 var(--font-newsreader), serif;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.detail { margin: auto 0 .25rem; padding-top: 1.1rem; }
+.controls { font-size: .9rem; font-weight: 500; border-top: 1px solid #27454150; padding-block: .5rem; }
+.controls span { margin-right: auto; }
+.controls button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  color: #143f38;
+  border: 1px solid #143f3880;
+  border-radius: 50%;
+}
+.controls button:is(:focus-visible, :hover) { color: white; background: #143f38; }
+
+@media (max-width: 360px) {
+  .mast svg { display: none; }
+}
+@media (max-width: 480px) {
+  .sheet { padding-inline: 1.1rem; rotate: 0deg; }
+  .stack::before { rotate: 1.8deg; }
+  .stack::after { rotate: .85deg; }
+  .mast { font-size: 1.125rem; }
+  .mast svg { width: 2.25rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[aria-hidden="false"] { animation: turn .32s ease-out; }
+  .controls button { transition: color .25s, background-color .25s; }
+}
+@media (scripting: none) {
+  .controls { display: none; }
+}
+@keyframes turn {
+  from { opacity: .2; transform: translate(-.4rem, .15rem); }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
 
@@ -21,6 +21,7 @@ export default function ScrollImage({
   sizes?: string;
   priority?: boolean;
 }) {
+  const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   
   const { scrollYProgress } = useScroll({
@@ -33,7 +34,7 @@ export default function ScrollImage({
 
   return (
     <div ref={ref} className={`relative overflow-hidden border border-muted-border bg-muted-border/20 ${containerClassName}`}>
-      <motion.div style={{ filter: grayscaleFilter }} className="w-full h-full relative">
+      <motion.div style={{ filter: reduced ? "none" : grayscaleFilter }} className="w-full h-full relative">
         <Image 
           src={src} 
           alt={alt}

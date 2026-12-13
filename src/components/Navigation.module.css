@@ -1,0 +1,67 @@
+.desktop {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  font-size: .9375rem;
+  font-weight: 500;
+  letter-spacing: .015em;
+}
+
+.desktop > li { position: relative; }
+.row { display: flex; align-items: center; }
+.row:hover, .row:has([aria-expanded="true"]), .row [data-current] { color: var(--color-primary); }
+.toggle, .parent { cursor: pointer; display: flex; align-items: center; }
+.toggle { min-height: 44px; padding: 0 .35rem; margin-right: -.35rem; }
+.row button svg { transition: transform .2s; }
+.row button[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.desktop .panel {
+  position: absolute;
+  top: 100%;
+  left: -1.5rem;
+  width: 22rem;
+  padding-top: .6rem;
+  color: var(--color-foreground);
+}
+.desktop > li:last-child .panel { width: 17rem; }
+.desktop .panel ul {
+  padding: .45rem 1.4rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-muted-border);
+  border-top: 2px solid var(--color-primary);
+  border-radius: 0 0 .5rem .5rem;
+  box-shadow: 0 16px 42px #020c0b4d;
+  max-height: calc(100dvh - 6.5rem);
+  overflow: auto;
+}
+.panel li + li { border-top: 1px solid var(--color-muted-border); }
+.panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 48px;
+  padding: .85rem 0;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.panel a:hover, .panel a:focus-visible { color: var(--color-primary); }
+.panel a svg { color: var(--color-primary); flex: none; transition: transform .2s; }
+.panel a:hover svg { transform: translate(2px, -2px); }
+
+.mobile > li { border-bottom: 1px solid var(--color-muted-border); }
+.parent {
+  width: 100%;
+  min-height: 58px;
+  justify-content: space-between;
+  font: 500 1.65rem/1.25 var(--font-newsreader), serif;
+  padding: .85rem 0 .6rem;
+}
+.mobile .panel ul { padding-left: 1rem; padding-bottom: .5rem; color: var(--color-muted-text); }
+.mobile .panel a { padding: .7rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) { animation: unfold .17s ease-out; }
+  @keyframes unfold {
+    from { opacity: 0; transform: translateY(-.25rem); }
+  }
+}

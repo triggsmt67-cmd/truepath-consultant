@@ -58,7 +58,7 @@ test('sends only to requested recipient and generates ordered results on the ser
 test('all Yes has no gap questions or profitability claim', async () => {
   const { post, calls } = setup();
   await post(request({ ...valid, answers: Array(7).fill('Yes') }));
-  assert.ok(calls[0].body.html.includes('You have visibility into these seven areas'));
+  assert.ok(calls[0].body.html.includes('What to keep checking in your marketing reports'));
   assert.ok(calls[0].body.html.includes('does not tell us whether your marketing is profitable or effective'));
   assert.ok(calls[0].body.text.includes('Keep checking'));
   assert.equal((calls[0].body.text.match(/Next step:/g) || []).length, 7);

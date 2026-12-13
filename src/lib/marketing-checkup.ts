@@ -121,11 +121,11 @@ export function getCheckupReport(answers: Answer[]) {
   const start = items.find((item) => item.answer === "No") ?? items.find((item) => item.answer === "Not sure") ?? items[0];
   return {
     items, start, allYes,
-    title: allYes ? "You have visibility into these seven areas." : "Turn your answers into a useful next conversation.",
+    title: allYes ? "What to keep checking in your marketing reports" : "What to ask your agency at your next meeting",
     summary: allYes
       ? "Your answers suggest you can see what is happening in these areas. Keep checking the evidence behind them. This does not tell us whether your marketing is profitable or effective."
       : "A No identifies an area you want to address. Not sure means you need more information before drawing a conclusion. Use the steps below to make the next conversation specific.",
-    startLabel: allYes ? "Keep this useful" : "One place to start",
+    startLabel: allYes ? "Start with your most recent inquiries" : "One place to start",
     startReason: allYes ? "Keep a regular review of the inquiries behind your reports." : start.answer === "No"
       ? "This is the first area you marked No. Start with one clear request, then work through the rest at a pace your team can manage."
       : "You did not mark any area No. Start by checking the first thing you were unsure about before deciding whether it needs a change.",

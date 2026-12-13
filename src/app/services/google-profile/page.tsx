@@ -1,117 +1,116 @@
-"use client";
-
+import { serviceLinks } from "@/lib/site-links";
+import { origin, organization } from "@/lib/site-identity";
+import { Ridgeline, Road } from "@/components/Landscape";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Button from "@/components/Button";
-import ScrollImage from "@/components/ScrollImage";
-import { useLeadDrawer } from "@/context/LeadDrawerContext";
-import { serializeJsonLd } from "@/lib/json-ld";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { MapPin, Search, CheckCircle2, ShieldAlert, BarChart3, AlertTriangle, Wrench, RefreshCw, MessageSquare } from "lucide-react";
+import { ServiceHero, ReviewInvite, Questions } from "@/components/ServiceSections";
+import PageSchema from "@/components/PageSchema";
+import Link from "@/components/SiteLink";
+import { ArrowUpRight, MapPin, Search, CheckCircle2, ShieldAlert, BarChart3, AlertTriangle, Wrench, RefreshCw, MessageSquare } from "lucide-react";
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What does Google Business Profile optimization include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "I check categories, services, business details, service areas, reviews, photos, and the link to your website. The work depends on what is wrong or missing. A profile with an incorrect category needs a different fix from one that gets attention but sends customers to a confusing website. We agree on the cleanup scope after the initial review."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How can my business rank better on Google Maps in Missoula?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Start with accurate business information, categories that match your work, useful service details, and honest customer reviews. Your website should clearly explain the same services and where you provide them. Google says local results mainly depend on relevance, distance, and popularity. I can improve the information customers and Google have to work with, but I cannot change where the searcher is or guarantee a Map Pack position."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does Google Business Profile optimization take?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Timing depends on the issues, access to the profile, business documentation, and whether Google requires verification. I explain the work and timing after the review. Completing the cleanup and seeing a change in rankings are different milestones. Google controls when changes appear and how the business ranks."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much does Google Business Profile optimization cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The scope determines the price. Correcting business details is different from organizing services, building a review process, or resolving a verification issue. Start with a 15-minute Google Business Profile review. I’ll identify the priorities and explain the proposed work and cost before cleanup begins."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need a physical storefront?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Eligible businesses that travel to customers can have a service-area profile. If customers are not served at your address, the address should be hidden. A home-based plumber or cleaner does not need to rent a storefront just to have a profile. The business still has to meet Google’s eligibility rules; a mailbox or virtual office is not a substitute for an eligible business location."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will adding more service areas make me rank across Montana?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Listing a town does not guarantee visibility there. Use the areas where you actually take jobs. Distance from the searcher still matters, along with relevance and popularity. I check whether your profile and website describe the same operating area, rather than adding cities you do not serve or creating duplicate profiles for each town."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you remove negative reviews or competitor listings?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Google decides what gets removed. An honest negative review is not removable simply because a business dislikes it. If a review or listing appears to violate a specific policy, I can help document the issue and use the appropriate reporting process. There is no promise of removal. For legitimate feedback, a calm response and a fair process for inviting honest reviews are more useful."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How many Google reviews do I need?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "There is no universal target. Compare your profile with businesses providing the same service in your actual market, then build a repeatable process for requesting honest feedback from customers. Google says more reviews and positive ratings can help local ranking. Do not buy reviews, offer rewards, or send invitations only to people expected to leave a positive review."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does my website support my Google Business Profile?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A customer should be able to confirm the service, coverage area, and next step after clicking through. I check for matching business details, clear service pages, and a working contact route. You do not need a separate page for every keyword or every town. Each page should answer a real customer question and describe work you actually offer."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you help if my profile has been suspended?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "I can review possible policy and verification issues, including the name, address, eligibility, duplicates, and supporting documentation. The next step depends on the cause. Google controls reinstatement, so I cannot guarantee approval or a recovery date. Bring the suspension notice to the review before making repeated profile changes or creating another listing."
-      }
+const faqs = [
+  {
+    "@type": "Question",
+    "name": "What can we check in 15 minutes?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Give me your business name or Google Maps link and one job you’d like to book. We’ll look at what comes up for that job, open your listing and follow the website link on a phone. I’ll tell you what I’d check or fix first. I can do that first look without access to your account."
     }
-  ]
-};
+  },
+  {
+    "@type": "Question",
+    "name": "What does Google Business Profile optimization include?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That depends on what I find. If the number on Google rings at your old office, I’m going to start there. If people keep asking whether you do a job you’ve done for years, I want to see how your categories, services, photos, reviews and website describe that work."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How can my business rank better on Google Maps in Missoula?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick a job you want more of. Look it up from the part of Missoula where you want the work. Then read your listing and the page it sends you to. Would you know you’d found the right shop? Google says relevance, distance and popularity matter. I can work on how well your listing explains the job. I can’t move the person doing the search."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How long does Google Business Profile optimization take?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If you already have access, we can look at the listing together. Getting access back or going through verification can take longer. I’ll give you a timeline for my part once I see what’s involved. Google decides when changes appear."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How much does Google Business Profile optimization cost?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fixing holiday hours is a pretty small job. Sorting out two listings for the same shop can take a while. We’ll spend 15 minutes looking at your profile first. If it needs work, I’ll tell you what I’d charge before you decide."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Do I need a physical storefront?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An eligible plumber who drives to the customer can have a service-area profile. If you work from home and customers don’t come there, keep the street address hidden. You don’t need to rent a storefront just to get on Maps. A mailbox or virtual office won’t qualify you."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Will adding more service areas make me rank across Montana?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I’m in Lolo. Adding a town to a list won’t put me at the top of the map for everybody in that town. List the places you actually work, then make sure your website gives customers the same answer. Distance still matters."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you remove negative reviews or competitor listings?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google makes that call. If a review describes a job your shop couldn’t have done, I’ll help you document it and check which policy applies. If it’s a customer who’s unhappy with your work, I’d start by finding out what happened and work on a reply you’re comfortable posting."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How many Google reviews do I need?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I wouldn’t pick a number. Pull up the shops that show up for the job you want. What do customers say about that particular job? Then look at when your crew asks for feedback. Give every customer the same chance to leave an honest review. Skip the discounts and gift cards."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "How does my website support my Google Business Profile?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the website link on your phone. How far do you have to scroll to see the work you do, where you’ll go and how to get ahold of you? If I have to dig through a menu to find your phone number, I’d start there."
+    }
+  },
+  {
+    "@type": "Question",
+    "name": "Can you help if my profile has been suspended?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bring the notice Google sent you. I’ll go through it with you and check the business name, location, eligibility and documents you have. I wouldn’t start a second listing or keep editing the first one while we’re trying to sort it out. Google decides whether to reinstate it."
+    }
+  }
+];
 
 const serviceSchema = {
-  "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://truepath406.com/services/google-profile#service",
-  name: "Google Business Profile Optimization",
-  url: "https://truepath406.com/services/google-profile",
-  provider: {
-    "@id": "https://truepath406.com/#business",
-  },
+  "@id": origin + serviceLinks.profile.href + "#service",
+  name: "Google Business Profile help in Missoula",
+  url: origin + serviceLinks.profile.href,
+  provider: { "@id": organization["@id"] },
   image: "https://truepath406.com/images/google-profile.webp",
-  serviceType: "Local Search Optimization",
+  serviceType: "Google Business Profile optimization",
   category: "Google Business Profile consulting",
-  description: "Google Business Profile review and optimization for Missoula and Montana service businesses: categories, business details, services, honest review processes, and website alignment.",
+  description: "Trevor Riggs of True Path Digital helps Missoula service businesses review and correct Google Business Profiles, from service categories to phone numbers and booking links.",
   areaServed: [
-    { "@type": "City", name: "Missoula" },
+    { "@type": "City", name: "Missoula", containedInPlace: { "@type": "State", name: "Montana" } },
     { "@type": "State", name: "Montana" },
   ],
   audience: {
@@ -122,166 +121,149 @@ const serviceSchema = {
 
 const methodologySteps = [
   {
-    title: "Comprehensive Category and Service Audit",
-    desc: "I review your primary category, secondary categories, listed services, service areas, business description, and profile structure. I compare the setup with the services you actually provide, the language customers use, your website content, your strongest local competitors, and Google eligibility requirements. The goal is to make the profile more accurate, focused, and relevant.",
+    title: "Match your categories to the jobs you do",
+    desc: "Suppose your shop does a lot of brake work and you’d like more of it. I’ll see which categories fit the business, whether brake service is listed and where a driver can read about it on your site.",
     icon: <Search className="w-6 h-6 text-primary" />
   },
   {
-    title: "Business Information Cleanup",
-    desc: "I check the core information customers and Google rely on, including business name, address or hidden-address setup, phone number, website link, hours, holiday hours, service areas, appointment links, opening date, and attributes. Incorrect or inconsistent information gets corrected where possible.",
+    title: "Correct your phone number, hours and service area",
+    desc: "I’d call the number from another phone. Then we’ll check the business name, hours, holiday schedule, address or service area, website and appointment links against what your office tells callers.",
     icon: <MapPin className="w-6 h-6 text-primary" />
   },
   {
-    title: "Service and Description Improvements",
-    desc: "I rewrite or organize the profile information so customers can quickly understand what you do, who you serve, where you work, what types of jobs you handle, and what makes the business credible. This is written for real customers first. It should be clear and useful, not stuffed with awkward keywords.",
+    title: "Describe your services in customers’ words",
+    desc: "If your office calls it a changeout and your customers ask for a new furnace, put “furnace replacement” where they’ll see it. I’ll go through the service descriptions with you before we change them.",
     icon: <Wrench className="w-6 h-6 text-primary" />
   },
   {
-    title: "Profile Cleanup and Suspension Risk Review",
-    desc: "I look for profile elements that may create unnecessary risk, including keyword-stuffed names, duplicate listings, ineligible addresses, incorrect storefront settings, unrealistic service areas, conflicting business information, or unsupported categories. The goal is to reduce avoidable risk and keep information aligned with Google guidelines.",
+    title: "Check for duplicate listings and suspension risks",
+    desc: "Did your shop move? Did somebody set up a new listing when the old one was still there? I’ll check the names, addresses, categories and any verification notices before recommending a change.",
     icon: <ShieldAlert className="w-6 h-6 text-primary" />
   },
   {
-    title: "Review Generation System",
-    desc: "I help put a neutral review invitation into your normal job-completion process. That can include a direct review link, QR code, invitation wording, timing, and a person responsible for sending it. Ask for honest feedback without rewards, pressure, suggested review text, or filtering out customers who may be unhappy.",
+    title: "Ask for an honest review after the job",
+    desc: "Pick a point when the job is finished and decide who asks. We can use a direct link or a QR code. Give every customer the same chance to leave honest feedback, without a reward or a suggested rating.",
     icon: <MessageSquare className="w-6 h-6 text-primary" />
   },
   {
-    title: "Review Response Guidance",
-    desc: "Responding to reviews shows customers that someone is paying attention. I can help create a practical response process that keeps replies professional, specific, and consistent without making them sound automated. Replies should address the feedback without repeating private customer or job details.",
+    title: "Reply without sharing customer details",
+    desc: "You may know exactly which job a review is about. Everybody reading it doesn’t need to know. I’ll help you answer what you can in public and take the details back to the customer.",
     icon: <CheckCircle2 className="w-6 h-6 text-primary" />
   },
   {
-    title: "Photo and Profile Content Plan",
-    desc: "Customers want to see evidence that the business is real. I help identify the types of photos and updates that are most useful: team members, service vehicles, equipment, completed work, before-and-afters, shop photos, job-site images. The goal is not to post every day, but to maintain a profile that looks current and credible.",
+    title: "Show customers your team and your work",
+    desc: "A picture of the entrance can be more useful than another picture of your sign, especially if the driveway is hard to find. We’ll choose real photos of the shop, crew and jobs you want people to see.",
     icon: <Search className="w-6 h-6 text-primary" />
   },
   {
-    title: "Competitor and Spam Review",
-    desc: "I review the local map results for suspicious listings, duplicates, false locations, or obvious business-name violations. When there is a reasonable basis for a report, I document the issue and use the appropriate Google reporting process. I do not promise Google will remove every listing, and reports need specific policy grounds.",
+    title: "Check for misleading listings on the map",
+    desc: "If a listing appears to use a false location or a misleading name, I’ll check Google’s rules and document what we can verify. I can help report a violation. Google decides what happens to it.",
     icon: <AlertTriangle className="w-6 h-6 text-primary" />
   },
   {
-    title: "Website and Profile Alignment",
-    desc: "I compare the profile with the company website to identify gaps that may weaken local relevance or customer confidence. That includes missing service pages, weak location info, conflicting contact details, poor internal linking, or generic titles. When the website does not support what the profile claims, I show you what needs to be strengthened.",
+    title: "Find conflicts between Google and your website",
+    desc: "Your Google listing says you go to Florence. Your website says you stop at Lolo. Which one is right? I’ll go through both with you and fix the one that’s wrong.",
     icon: <RefreshCw className="w-6 h-6 text-primary" />
   },
   {
-    title: "Tracking and Conversion Review",
-    desc: "I review the available profile search terms, call-button clicks, website clicks, and other relevant interactions. A call-button click is not proof of an answered call or a booked job. We compare those signals with your inquiry and job records where available. Business Profile performance can include activity from Google Ads as well as organic results.",
+    title: "See what people searched for and clicked",
+    desc: "We’ll compare the searches Google shows us, clicks to call and clicks to your site with your own phone log and schedule for the same dates. Google’s profile numbers can include paid and unpaid activity.",
     icon: <BarChart3 className="w-6 h-6 text-primary" />
   }
 ];
 
 export default function GoogleProfilePage() {
-  const { openDrawer } = useLeadDrawer();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.1 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: "spring" as const, stiffness: 100, damping: 20 }
-    }
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }}
-      />
+      <PageSchema path={serviceLinks.profile.href} name={serviceSchema.name} description={serviceSchema.description}
+        parent={{ href: "/services", name: "Services" }} entity={serviceSchema} image={serviceSchema.image} questions={faqs} />
       <div className="noise-overlay" style={{ width: "100%" }} />
-      <Header />
-      <main className="flex-1 w-full overflow-x-clip pt-32 relative z-10">
+      <Header overHero />
+      <main className="montana">
+        <ServiceHero
+          category="Local search · Lolo, MT"
+          title={<>Google Business Profile <em>help in Missoula.</em></>}
+          image="/images/google-profile.webp"
+          alt="Service technician checking a business listing on a phone"
+          action="Request a profile review"
+          note={<>15 minutes by phone. I’ll tell you what I’d fix first and what I’d charge to do it.<br />
+            <span className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-primary">
+              <a href="#compare-searches">Try two Missoula searches</a>
+              <a href="#profile-access">Can’t edit your listing?</a>
+            </span>
+          </>}
+        >
+          I’m Trevor Riggs with True Path Digital. If you show up when you Google your shop but disappear when you search for a job you do every day, I’ll check your listing and the page it sends customers to.
+        </ServiceHero>
 
-        {/* Hero Section */}
-        <section className="relative flex flex-col justify-center px-6 md:px-12 pt-8 pb-16 md:pt-12 md:pb-24">
-          <div className="mx-auto w-full max-w-[1400px] grid lg:grid-cols-2 gap-16 lg:gap-8 items-center">
+        <aside aria-labelledby="benchmark-proof-heading" className="paper mist stretch pb-0">
+          <Road bend="pass" />
+          <div className="mx-auto grid max-w-[1400px] items-center gap-9 border-b border-muted-border pb-14 md:pb-20 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <div>
+              <p className="mb-5 text-xs uppercase tracking-widest text-primary">Benchmark Automotive Service</p>
+              <h2 id="benchmark-proof-heading" className="font-serif text-4xl leading-tight tracking-tight text-balance">How do you find a new shop if you don’t know its name?</h2>
+              <p className="mt-4 leading-relaxed text-muted-text">When I went through Benchmark Automotive Service’s Google listing in Missoula, some categories and business details were incomplete. I corrected them, cleaned up the other listings and rebuilt the shop’s website.</p>
+              <p className="mt-4 leading-relaxed text-muted-text">If you handed me that report, I’d flip right past the 99 clicks and look at the search terms. “Mechanic,” “oil change service” and “auto repair missoula” all brought up the shop. You could find Benchmark without ever having heard of them.</p>
+              <Link href="/work#benchmark-automotive-service" className="mt-5 inline-block font-medium text-primary underline underline-offset-4">See the Benchmark project and reports</Link>
+            </div>
+            <div>
+              <dl className="grid grid-cols-3 gap-3 border-y border-muted-border py-6 [overflow-wrap:anywhere]">
+                {[["99", "Call-button clicks"], ["55", "Website clicks"], ["160", "Direction requests"]].map(([value, label]) => (
+                  <div key={label} className="flex flex-col-reverse justify-end gap-2">
+                    <dt className="text-sm text-muted-text md:text-base">{label}</dt>
+                    <dd className="font-serif text-4xl text-primary md:text-6xl">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 text-sm leading-relaxed text-muted-text">
+                Benchmark’s Google Business Profile Performance, September 1 to November 30, 2026. Reviewed December 9, 2026. I can’t tell you how many <a href="https://support.google.com/business/answer/9918094" className="underline underline-offset-4">call-button clicks</a> turned into repair orders or how many clicks the cleanup added.
+              </p>
+              <p className="mt-4 leading-relaxed">How many of your last ten inquiries made it onto your schedule? Grab your call log and calendar and <Link href="/missoula#inquiries" className="text-primary underline underline-offset-4">try the booking rate calculator</Link>.</p>
+            </div>
+          </div>
+        </aside>
 
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-col justify-center"
-            >
-              <motion.div variants={itemVariants} className="text-sm font-medium uppercase tracking-widest text-primary mb-6 flex items-center gap-3">
-                <span className="w-8 h-px bg-primary"></span> Based in Lolo, Montana
-              </motion.div>
-
-              <h1 className="max-w-3xl font-serif font-medium text-[clamp(2.5rem,4.2vw,4rem)] leading-[1.08] tracking-tight">
-                <motion.span variants={itemVariants} className="block text-foreground">Google Business Profile</motion.span>{" "}
-                <motion.span variants={itemVariants} className="block text-primary">Optimization in Missoula.</motion.span>
-              </h1>
-
-              <motion.div variants={itemVariants} className="mt-8 flex flex-col items-start gap-8">
-                <p className="max-w-xl text-[clamp(1.125rem,1.4vw,1.25rem)] leading-relaxed text-muted-text">
-                  People can find your business by name on Google Maps. But can they find you for the work you want more of? For an HVAC company, that might mean “furnace repair in Missoula.” I wouldn’t start by adding more categories. I’d start with the job you want more calls for.
-                </p>
-
-                <p className="max-w-xl text-lg leading-relaxed text-muted-text">I’m Trevor Riggs with True Path Digital, based in Lolo and serving Missoula. I help service-business owners correct problems with their Google Business Profile, including inaccurate business details, incorrect categories, and problems with the page customers reach from the listing. I’ll tell you what I’d fix first.</p>
-
-                <Button onClick={() => openDrawer()} variant="primary" className="max-w-full h-auto min-h-14 py-4 px-5 sm:px-10 text-left">
-                  Request a 15-minute Google Business Profile review
-                </Button>
-                <p className="max-w-xl text-sm leading-relaxed text-muted-text">Tell me what needs fixing or what kind of work you want more of in the form. I’ll email you to set up a time. If there’s work to do after the call, I’ll explain the scope and cost before you decide. <span className="block mt-2">No website yet? <a href="mailto:trevor@truepath406.com" className="underline underline-offset-4 hover:text-primary">Email me your Google Maps link</a>.</span></p>
-              </motion.div>
-            </motion.div>
-
-            <aside aria-labelledby="benchmark-proof-heading" className="lg:col-span-2 border-t border-muted-border pt-8 md:pt-10 text-muted-text">
-              <div className="max-w-3xl">
-                <h2 id="benchmark-proof-heading" className="font-serif text-2xl text-foreground mb-4">What we fixed for a Missoula repair shop.</h2>
-                <p className="leading-relaxed">Benchmark Automotive Service is a Missoula repair shop. Its categories and business details on Google were incomplete. I corrected those, cleaned up its local listings, and rebuilt the website.</p>
-                <p className="mt-4 leading-relaxed">Between September 1 and November 30, 2026, Benchmark’s Google Business Profile recorded 99 call-button clicks, 55 website clicks, and 160 direction requests. The profile also appeared for service searches including “mechanic,” “oil change service,” and “auto repair missoula.”</p>
-                <p className="mt-3 text-sm leading-relaxed">Source: Benchmark’s Google Business Profile Performance, reviewed December 9, 2026. <a href="https://support.google.com/business/answer/9918094" className="underline underline-offset-4 hover:text-primary">Call-button clicks</a> measure clicks on the call button, not completed calls or booked jobs. These figures describe activity during that period; they do not establish an increase caused by the cleanup.</p>
-                <p className="mt-4 leading-relaxed">Look at its <a href="https://www.benchmarkmissoula.com/services/electrical-diagnostics" className="underline underline-offset-4 hover:text-primary">electrical diagnostics page</a>. If your battery keeps dying, it tells you what the shop can check and how to request an appointment. You don’t have to know what’s wrong with the car to know who to call.</p>
-                <p className="mt-4 leading-relaxed">In one ChatGPT response to a search for electrical repair help in Missoula, Benchmark was recommended as a “diagnostic-first alternative.” This is one observed result; it doesn’t establish a lasting ranking or which changes led to the recommendation.</p>
-                <Link href="/work" className="inline-block mt-4 underline underline-offset-4 hover:text-primary">See the Benchmark project</Link>
-              </div>
-            </aside>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              className="hidden w-full lg:block lg:col-start-2 lg:row-start-1 lg:h-[70vh]"
-            >
-              <ScrollImage
-                src="/images/google-profile.webp"
-                alt="Service technician checking a business listing on a phone"
-                title="Google Business Profile optimization for local service businesses in Missoula, Montana"
-                containerClassName="w-full h-full"
-                priority
-              />
-            </motion.div>
-
+        <section id="compare-searches" aria-labelledby="compare-heading" className="stretch paper mist scroll-mt-20 pb-0">
+          <Road bend="river" />
+          <div className="grid items-center gap-8 border-b border-muted-border pb-14 md:pb-20 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+            <div>
+              <p className="mb-5 text-xs uppercase tracking-widest text-primary">Missoula · December 5, 2026</p>
+              <h2 id="compare-heading" className="font-serif text-4xl leading-tight tracking-tight text-balance">Who shows up for the work you want?</h2>
+              <p className="mt-4 leading-relaxed text-muted-text">I looked up furnace repair in Missoula. Then I tried AC repair. Same browser, same town. Elite Heating and Air made the first three map results for AC repair. I didn’t see them in the first three for furnaces, even though they have a whole page about fixing them.</p>
+              <p className="mt-4 leading-relaxed text-muted-text">So when somebody tells me “We’re nowhere on Google,” my first question is “What did you type in?” <Link href="/missoula#missoula-searches" className="underline underline-offset-4 hover:text-primary">See the six results side by side</Link>.</p>
+            </div>
+            <div className="min-w-0 border-t-4 border-primary bg-white/65 p-5 sm:p-9">
+              <h3 className="font-serif text-3xl tracking-tight">Try it from your end of town.</h3>
+              <p className="mt-2 leading-relaxed text-muted-text">Use my searches or type in two jobs you do. Keep the town the same. Each search opens Google in a new tab.</p>
+              {["furnace repair", "AC repair"].map((job, index) => (
+                <form key={job} action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer" className="mt-5">
+                  <label htmlFor={`job-${index}`} className="text-sm font-medium">Search {index + 1}</label>
+                  <div className="mt-1 flex items-center border-b border-muted-border focus-within:border-primary">
+                    <textarea id={`job-${index}`} name="q" rows={2} required maxLength={120} defaultValue={`${job} Missoula Montana`} className="min-w-0 flex-1 resize-y py-3 pr-2 [field-sizing:content]" />
+                    <button type="submit" aria-label={`Open search ${index + 1} in Google in a new tab`} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 cursor-pointer text-primary hover:underline">
+                      <span className="hidden sm:inline">Search</span><ArrowUpRight size={20} aria-hidden="true" />
+                    </button>
+                  </div>
+                </form>
+              ))}
+              <p className="mt-6 text-sm leading-relaxed text-muted-text">Compare the first three businesses in the map section, skipping ads. Your list may differ from mine. One search won’t tell you why a shop is missing.</p>
+            </div>
           </div>
         </section>
 
-        <section aria-labelledby="profile-review-heading" className="border-y border-muted-border bg-surface-alt px-6 py-16 md:px-12 md:py-24">
-          <div className="mx-auto w-full max-w-[1400px]">
-            <h2 id="profile-review-heading" className="max-w-3xl font-serif font-medium text-[clamp(2rem,3.5vw,3rem)] leading-tight mb-10">What I look at before changing your profile</h2>
-            <div className="max-w-3xl space-y-7 text-muted-text leading-relaxed">
-              <p><strong className="font-medium text-foreground">What job do you want more of?</strong> If you’re a plumber who wants more water heater replacements, we start there. I check whether your real services and categories reflect that work, and whether your website says you replace water heaters and where you take those jobs.</p>
-              <p><strong className="font-medium text-foreground">Can a customer take the next step?</strong> I look at the page your profile sends people to on a phone. Can they confirm you do the work? Can they call the right number or request a job without hunting around?</p>
-              <p><strong className="font-medium text-foreground">Is anything on the profile working against you?</strong> Wrong hours, an old number, a duplicate listing, or an address customers shouldn’t visit can cause real trouble. I look at those details before recommending changes. If there’s a verification or suspension notice, we start with the notice, not a new listing.</p>
-              <p><strong className="font-medium text-foreground">What do your reviews tell a potential customer?</strong> I can help you set up a simple way to ask every customer for honest feedback and respond when a review needs a closer look. If a review appears to describe the wrong business, <Link href="/insights/wrong-google-review-business-reputation" className="underline underline-offset-4 decoration-primary hover:text-primary">here’s what I’d check before responding</Link>.</p>
+        <section aria-labelledby="profile-review-heading" className="paper mist stretch">
+          <Road bend="river" />
+          <div className="mx-auto w-full max-w-[1304px]">
+            <h2 id="profile-review-heading" className="max-w-3xl font-serif font-medium text-[clamp(2rem,3.5vw,3rem)] leading-tight mb-10">Where would you lose me as a customer?</h2>
+            <div className="grid md:grid-cols-2 gap-y-7 gap-x-14 text-muted-text leading-relaxed">
+              <p><strong className="mb-2 block font-serif text-2xl font-medium text-foreground">My water heater just quit.</strong> Say I’m at home in Lolo and I need a water heater replaced. I found your plumbing company on Google. Can I tell from your listing whether you do that work and whether you’ll come out here?</p>
+              <p><strong className="mb-2 block font-serif text-2xl font-medium text-foreground">Google says you’re open.</strong> It’s Saturday. I hit the call button and your recording tells me you’ll be back Monday. If you’ve got a guy on call, how was I supposed to get ahold of him?</p>
+              <p><strong className="mb-2 block font-serif text-2xl font-medium text-foreground">I tried your website.</strong> The link took me to a page about bathroom remodels. I’m going back to the map to call the next plumber.</p>
+              <p><strong className="mb-2 block font-serif text-2xl font-medium text-foreground">Here’s what I’d check with you.</strong> I’ll pull up that search on my phone, call the number and follow the link. If you only take emergency calls on Saturdays, let’s make sure a customer can find that number while they still need you.</p>
             </div>
             <details className="mt-12 border-t border-muted-border pt-6">
-              <summary className="cursor-pointer font-serif text-2xl font-medium text-foreground">What your Google Profile cleanup can include</summary>
-              <p className="max-w-3xl mt-6 text-muted-text leading-relaxed">The initial review identifies priorities. Any cleanup is separately scoped and agreed with you. These are the areas that work can cover.</p>
+              <summary className="cursor-pointer font-serif text-2xl font-medium text-foreground">What else can you help me with?</summary>
+              <p className="max-w-3xl mt-6 text-muted-text leading-relaxed">You might only need the Saturday number fixed. Or you might have two listings for the same shop and no idea who owns the old one. I’ll show you what I found and what I’d charge before you decide.</p>
               <div className="mt-8 grid md:grid-cols-2 gap-8">
                 {methodologySteps.map((step) => (
                   <div key={step.title} className="flex gap-5">
@@ -291,62 +273,38 @@ export default function GoogleProfilePage() {
                 ))}
               </div>
             </details>
-            <p className="max-w-3xl mt-8 text-sm leading-relaxed text-muted-text">Working on this yourself? Use the <Link href="/insights/google-profile-is-killing-your-local-visibility" className="underline underline-offset-4 decoration-primary hover:text-primary">Google Business Profile optimization guide</Link> and its <a href="/downloads/google-business-profile-website-planning-map.png" className="underline underline-offset-4 decoration-primary hover:text-primary">30-page website planning map</a>. The map is an example structure, not a target page count.</p>
+            <p className="max-w-3xl mt-8 leading-relaxed text-muted-text">Did someone leave you a review for a job you never did? <Link href="/insights/wrong-google-review-business-reputation" className="underline underline-offset-4 decoration-primary hover:text-primary">Here’s what I’d check before replying</Link>.</p>
+            <p className="max-w-3xl mt-4 leading-relaxed text-muted-text">If you’re working on this yourself, here’s <Link href="/insights/google-profile-is-killing-your-local-visibility" className="underline underline-offset-4 decoration-primary hover:text-primary">how I check a missing service on Google Maps</Link>. You can also <a href="/downloads/google-business-profile-website-planning-map.png" className="underline underline-offset-4 decoration-primary hover:text-primary">open the website planning map</a> to see which page should answer each customer question.</p>
           </div>
+          <Ridgeline horizon="pine" />
         </section>
 
-        <section aria-labelledby="audience-heading" className="px-6 py-16 md:px-12 md:py-24 bg-foreground text-background">
-          <div className="mx-auto w-full max-w-[1400px] grid md:grid-cols-2 gap-10 md:gap-20">
+        <section id="profile-access" aria-labelledby="access-heading" className="stretch scroll-mt-20">
+          <Road bend="pass" />
+          <div className="mx-auto w-full max-w-[1304px] grid md:grid-cols-2 gap-10 md:gap-20">
             <div>
-              <h2 id="audience-heading" className="font-serif text-3xl font-medium mb-6">Who I work with</h2>
-              <p className="text-background/80 leading-relaxed">I’m based in Lolo and work with owner-operated service businesses in Missoula and across Montana: HVAC companies, plumbers, electricians, auto repair shops, and other businesses that depend on local calls. I meet with clients at their businesses in Lolo, Missoula, Hamilton, and Polson, and work remotely with businesses across Montana.</p>
+              <h2 id="access-heading" className="font-serif text-4xl font-medium mb-5">Can you see your listing but can’t change it?</h2>
+              <p className="text-muted-text leading-relaxed">First, check which Google account you’re signed into. If the person who set up your listing left the company, I’d find out who owns the existing profile before anybody creates another one.</p>
+              <p className="mt-4 text-muted-text leading-relaxed">I can look at the public listing with you and help you make sense of the notice you received. Keep your password and verification codes to yourself. Google makes the call on access and reinstatement.</p>
             </div>
-            <div>
-              <h2 className="font-serif text-3xl font-medium mb-6">What a cleanup can’t promise</h2>
-              <p className="text-background/80 leading-relaxed">Google controls local rankings. Accurate information, a useful website, and honest reviews give customers better reasons to consider you, but no cleanup can promise a particular position or a fixed number of calls.</p>
-            </div>
+            <ul className="divide-y divide-muted-border border-y border-muted-border leading-relaxed text-muted-text">
+              <li className="py-5"><a href="https://support.google.com/business/answer/4566671?hl=en" className="text-primary underline underline-offset-4">Request ownership through Google</a> if someone else controls the listing. If you go to customers and have no storefront, follow the service-area instructions.</li>
+              <li className="py-5"><a href="https://support.google.com/business/answer/7107242?hl=en" className="text-primary underline underline-offset-4">Check Google’s verification steps</a> if you see “Get verified.” Google chooses the methods available to you.</li>
+              <li className="py-5"><a href="https://support.google.com/business/answer/4569145?hl=en" className="text-primary underline underline-offset-4">Read Google’s appeal instructions</a> if the profile was suspended. Check the reason and gather your supporting documents before you start.</li>
+            </ul>
           </div>
         </section>
 
-        {/* FAQ Section */}
-        <section className="px-6 py-24 md:px-12 md:py-32">
-          <div className="mx-auto w-full max-w-4xl">
-            <h2 className="font-serif text-[clamp(2.5rem,4vw,3.5rem)] font-medium leading-tight mb-16 text-center">
-              Questions About Google Business Profile Optimization
-            </h2>
-            <p className="text-muted-text leading-relaxed mb-12">The work follows Google’s <a href="https://support.google.com/business/answer/3038177?hl=en" className="underline underline-offset-4 hover:text-primary">business representation guidelines</a>, <a href="https://support.google.com/business/answer/7091?hl=en" className="underline underline-offset-4 hover:text-primary">local ranking guidance</a>, and <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en" className="underline underline-offset-4 hover:text-primary">review policies</a>. See its <a href="https://support.google.com/business/answer/9918094?hl=en" className="underline underline-offset-4 hover:text-primary">performance definitions</a> for what profile interactions measure.</p>
-            <div className="space-y-12">
-              {faqSchema.mainEntity.map((faq, idx) => (
-                <div key={idx} className="border-b border-muted-border pb-10">
-                  <h3 className="font-serif text-2xl font-medium text-foreground mb-4">
-                    {faq.name}
-                  </h3>
-                  <p className="text-muted-text text-lg leading-relaxed">
-                    {faq.acceptedAnswer.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Bottom CTA */}
-        <section className="border-t border-muted-border bg-foreground text-background py-24 px-6 md:px-12 text-center">
-          <div className="mx-auto w-full max-w-3xl flex flex-col items-center">
-            <h2 className="font-serif font-medium text-[clamp(2.5rem,4.5vw,4rem)] leading-tight mb-6">
-              Start With a Google Profile Review
-            </h2>
-            <p className="text-background/80 text-lg leading-relaxed mb-10 max-w-xl">
-              Tell me what’s wrong with your Google listing, or which service you want more calls for. We’ll start with a 15-minute Google Business Profile review. I’ll email you to arrange a time and explain what I’d check first. Any cleanup is separate work with an agreed scope and cost.
-            </p>
-            <Button onClick={() => openDrawer()} variant="light" className="max-w-full h-auto min-h-14 py-4 px-5 sm:px-10">
-              Request a 15-minute Google Business Profile review
-            </Button>
-          </div>
-        </section>
-
+        <Questions title="What to expect from a profile review" items={faqs}>
+          <p className="mt-5 text-muted-text leading-relaxed">I can meet you at your business in Missoula, Lolo, Hamilton or Polson by appointment. I work remotely across Montana. The review covers your Google listing. It doesn’t include paid ads.</p>
+          <p className="text-muted-text leading-relaxed mb-12">The work follows Google’s <a href="https://support.google.com/business/answer/3038177?hl=en" className="underline underline-offset-4 hover:text-primary">business representation guidelines</a>, <a href="https://support.google.com/business/answer/7091?hl=en" className="underline underline-offset-4 hover:text-primary">local ranking guidance</a>, and <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en" className="underline underline-offset-4 hover:text-primary">review policies</a>. See its <a href="https://support.google.com/business/answer/9918094?hl=en" className="underline underline-offset-4 hover:text-primary">performance definitions</a> for what profile interactions measure.</p>
+        </Questions>
+        <ReviewInvite title="Which search did you expect to show up for?" action="Request a profile review"
+          secondary={<a href="tel:+14068806992" className="py-3 text-center text-primary underline underline-offset-4">Call Trevor at (406) 880-6992</a>}>
+          Send me the words you typed and your business name or <a href="mailto:trevor@truepath406.com" className="underline underline-offset-4">email me your Maps link</a>. I’ll email you to set up a 15-minute call. If the problem is getting into your listing, tell me what Google is asking you to do.
+        </ReviewInvite>
       </main>
-      <Footer />
+      <Footer compact />
     </>
   );
 }

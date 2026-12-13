@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760">
+  <title>Mount Sentinel and the Clark Fork at dusk, an illustration of Missoula</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102331"/><stop offset=".25" stop-color="#35536b"/>
+      <stop offset=".51" stop-color="#c47f65"/><stop offset=".61" stop-color="#ffc080"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe0a0"/><stop offset=".46" stop-color="#ffb676" stop-opacity=".6"/><stop offset="1" stop-color="#ffa376" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hill" x2=".25" y2="1">
+      <stop stop-color="#445565"/><stop offset=".54" stop-color="#263e53"/><stop offset="1" stop-color="#132d39"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#465d67"/><stop offset=".3" stop-color="#2b4c58"/><stop offset="1" stop-color="#092127"/>
+    </linearGradient>
+    <linearGradient id="bank" x2=".3" y2=".85">
+      <stop stop-color="#133039"/><stop offset="1" stop-color="#0a1b1b"/>
+    </linearGradient>
+    <pattern id="lights" width="49" height="21" patternUnits="userSpaceOnUse">
+      <path d="M2 3h2m4 0h2m9 0h2m6 0h2m-13 8h2m11 0h2m9 0h2m-39 8h2m23 0h2" stroke="#ffd595" stroke-width="3"/>
+      <path d="M12 3h2m21 0h2M7 11h2m14 0h2m8 8h3" stroke="#f49a56" stroke-width="2"/>
+    </pattern>
+    <path id="town" d="M158 496h81v-15h19v7h24v-22h31v13h29v-20h18v10h16v-27h30v10h12v31h12v-11h22v-38h16v-6h10v6h10v43h10v-12h32v-21h10v-8h14v8h10v39h20v-15h35v15h38v-26h22v-4h8v4h11v25h12v-18h14v-20h8v-16l7-9 7 9v16h7v20h27v14h15v-28h35v19h11v-6h40v17h53v35H158Z"/>
+    <g id="fir">
+      <path d="M0 0l-4 15 3-2-7 13 4-2-8 14 8-3-12 17 7-2-11 17 11-3-14 20 20-5-1 19h8L2 80l20 4-11-17 7 2-11-20 9 4L6 35l6 3-8-14 5 2-7-14 3 2Z"/>
+    </g>
+    <g id="stand">
+      <use href="#fir" transform="translate(0 40) scale(.52)"/><use href="#fir" transform="translate(14 18) scale(.77)"/>
+      <use href="#fir" transform="translate(30 25) scale(.7)"/><use href="#fir" transform="translate(54 1) scale(1.05)"/>
+      <use href="#fir" transform="translate(78 23) scale(.86)"/><use href="#fir" transform="translate(94 46) scale(.61)"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0v-24" stroke="#13232c" stroke-width="2"/>
+      <circle cy="-24" r="15" fill="url(#glow)" opacity=".65"/>
+      <circle cy="-24" r="2.6" fill="#fff6cc"/>
+    </g>
+    <path id="ripples" d="M-9 0h19m-18 3h13m-18 4h29m-18 4h13m-17 2h7m-18 4h27m-7 3h10m-26 4h20m-17 5h11m-1 3h18m-38 7h25m-15 3h14m-19 5h31m-24 6h6m-7 7h24m-40 8h24m-7 6h25" stroke="#ffb97a" stroke-width="1.7"/>
+    <pattern id="stars" width="317" height="173" patternUnits="userSpaceOnUse">
+      <path d="M27 33h1m85 109h2m38-102h1m-91 26h1m215-11h2m-30 55h1m-43 32h1m94 16h1m-125-59h1m19-84h2M47 127h1" stroke="#fff1d8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1000V760H0Z"/>
+  <path fill="url(#stars)" opacity=".58" d="M0 0h1000v282H0z"/>
+  <ellipse cx="533" cy="395" rx="338" ry="183" fill="url(#glow)"/>
+  <circle cx="554" cy="364" r="55" fill="#ffe1a4"/>
+  <path fill="#ffd49c" opacity=".47" d="M229 286l184-9 44 5 42-1 62 6-236 2Zm211 44 85-5 33 4 68-1 44 4-169 2Zm-118 7 148-3-25 5Zm250-97 113-14 22 2 75-5-35 6 76 3-172 3Z"/>
+  <path fill="#87695e" d="M0 408 212 291l78 47 51 31 34-6 79 17 23-7 34 17 40-12 93 15 66-36 110 163H0Z"/>
+  <path fill="#52566a" d="M0 279 244 316l88 60 35-6 32 11 34 21 58 10 112-30 47 29 60 12 78 78H0Z"/>
+  <path fill="url(#hill)" d="M290 493l148-56 57-17 71-36 17-20 31-16 27-27 14-4 54-57 26-10 18-15 24 1 42-25 38 3 20 12 57 10 66 37v267Z"/>
+  <path fill="#b89987" opacity=".43" d="M476 432l90-48 17-20 31-16 27-27 14-4 54-57 26-10 18-15 24 1 42-25 38 3-30 7-71 34-40 32-11-5-28 39-33 17-43 38-31 13Z"/>
+  <path fill="#152e40" opacity=".54" d="M823 219l-62 74-9 37-31 39 37-26 26-53 21-22Zm38 33-31 56-31 26-23 59 33-29 14-34 21-15Zm-139 48-12 43-53 43 36-17-71 58 43-59Zm142-32 22 17 41 75 34 21 39 71-72-59-52-93Z"/>
+  <path d="M704 447l44-20-24-2 49-17-34-4 42-15-26-3 35-14-24-1 29-12-16-3 20-10" fill="none" stroke="#d5b797" opacity=".48"/>
+  <path fill="#fff1d7" d="M781 343l9-22h10l3 12 10-12h10l-4 22h-9l3-13-10 13h-5l-3-13-5 13Z"/>
+  <path fill="#213644" d="M0 326l202 36 95 51 109 18 89 19 45 1 59-16 18 4 109-26 134 14 140-105v210H0Z"/>
+  <use href="#town" fill="#162b36"/><use href="#town" fill="url(#lights)" opacity=".8"/>
+  <path fill="url(#bank)" d="M0 440q270 0 423 45l59-2 106 13 55-7 85 5 127-19 145-49v334H0Z"/>
+  <g fill="#152e32">
+    <use href="#stand" transform="translate(566 452) scale(.55)"/><use href="#stand" transform="translate(727 440) scale(.63)"/>
+    <use href="#stand" transform="translate(830 369) scale(1.24)"/>
+  </g>
+  <path fill="url(#water)" d="M318 523Q477 502 731 511L554 538Q901 554 1000 604v156H0V560Z"/>
+  <path d="M421 556h94m72-3h60m-27 8h116m-336 33h235m39-8h125m-89 18h154m-306 13h139m34 27h129m-395 12h163m15 31h289" stroke="#729099" opacity=".4"/>
+  <g fill="#0c2229">
+    <path d="M205 502h795v11H205zM455 511h150q-61 2-66 13l-3 21h-14l-3-21q-2-11-64-13Zm180 0h150q-61 2-66 13l-4 28h-15l-2-28q-2-11-63-13Z"/>
+    <path d="M289 498h680" stroke="#0c2229" stroke-width="2"/>
+    <path d="M290 501h679" stroke="#142831" stroke-width="6" stroke-dasharray="2 6"/>
+  </g>
+  <g><use href="#lamp" x="440" y="502"/><use href="#lamp" x="530" y="502"/><use href="#lamp" x="620" y="502"/><use href="#lamp" x="710" y="502"/><use href="#lamp" x="800" y="502"/><use href="#lamp" x="890" y="502"/></g>
+  <g opacity=".65"><use href="#ripples" transform="translate(620 536)"/><use href="#ripples" transform="translate(530 548) scale(.7 1.4)"/><use href="#ripples" transform="translate(710 560) scale(.85 1.6)"/><use href="#ripples" transform="translate(800 576) scale(.8)"/></g>
+  <path fill="#0a1b1c" d="M0 512l292 26 212 41-67 7 94 10-107 12 148 28-61 8 153 67 336 49H0Zm1000-98-153 97-99 29 114 32 138 66Z"/>
+  <g fill="#0a1b1c">
+    <use href="#stand" transform="translate(851 343) scale(1.92)"/><use href="#stand" transform="translate(962 213) scale(3.8)"/>
+    <use href="#stand" transform="translate(205 281) scale(3.2)"/><use href="#stand" transform="translate(343 454) scale(1.45)"/>
+  </g>
+</svg>

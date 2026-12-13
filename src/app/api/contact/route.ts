@@ -4,6 +4,7 @@ export const runtime = "nodejs";
 
 type ContactSubmission = {
   source?: unknown;
+  topic?: unknown;
   name?: unknown;
   business?: unknown;
   phone?: unknown;
@@ -64,10 +65,10 @@ export async function POST(request: Request) {
   const email = readField(submission.email, fieldLimits.email);
   const website = readField(submission.website, fieldLimits.website);
   const challenge = readField(submission.challenge, fieldLimits.challenge);
-  const source =
-    readField(submission.source, 50) === "drawer"
-      ? "Request a Review drawer"
-      : "Homepage contact form";
+  const topic = submission.source === "drawer" ? readField(submission.topic, 60).replace(/[\r\n]+/g, " ") : "";
+  const source = submission.source === "last-ten"
+    ? "Under the Hood Audit landing page"
+    : submission.source === "drawer" ? "Request a Review drawer" : "Homepage contact form";
 
   if (!name || !email || !challenge) {
     return Response.json(
@@ -98,6 +99,7 @@ export async function POST(request: Request) {
   const subject = `New website inquiry from ${name}${business ? ` — ${business}` : ""}`;
   const fields = [
     ["Form", source],
+    ...(topic ? [["Topic", topic]] : []),
     ["Name", name],
     ["Business", business || "Not provided"],
     ["Email", email],

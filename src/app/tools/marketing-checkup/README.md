@@ -10,7 +10,7 @@ seven generic questions and answer guidance remain unchanged.
 
 Uses the existing App Router, Header, Footer, Button, typography, and color tokens.
 Contact destination is the existing homepage section `/#contact`, backed by
-HomeContactForm and `/api/contact`. This worksheet does not submit answers to it.
+InquiryForm and `/api/contact`. This worksheet does not submit answers to it.
 Answers stay in React memory until the owner explicitly submits the optional
 Email me my results form. That action sends their address and seven answers to
 `/api/marketing-checkup/email`, which builds the message from the shared question data

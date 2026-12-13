@@ -1,3 +1,5 @@
+export type FormSource = "homepage" | "drawer" | "last-ten";
+
 const measurementId = "G-125W3VQB10";
 
 type AnalyticsEvent =
@@ -12,7 +14,7 @@ type AnalyticsWindow = Window & {
 };
 
 export function getContentGroup(pathname: string) {
-  if (pathname === "/" || pathname === "/work" || pathname.startsWith("/services/")) {
+  if (["/", "/work", "/services", "/missoula", "/marketing-audit", "/last-ten"].includes(pathname) || pathname.startsWith("/services/")) {
     return "Money pages";
   }
   if (/^\/insights\/[^/]+\/?$/.test(pathname)) return "Blog posts";
@@ -22,7 +24,7 @@ export function getContentGroup(pathname: string) {
 // Only fixed labels and public page paths enter analytics. Never pass form data.
 export function trackEvent(
   name: AnalyticsEvent,
-  labels: { form_id?: "homepage" | "drawer"; link_position?: "footer" | "header" | "content" } = {},
+  labels: { form_id?: FormSource; link_position?: "footer" | "header" | "content" } = {},
 ) {
   if (typeof window === "undefined") return;
   try {
@@ -41,7 +43,7 @@ export function trackEvent(
 
 export function trackAcceptedInquiry(
   result: { inquiryAccepted?: boolean } | null,
-  formId: "homepage" | "drawer",
+  formId: FormSource,
 ) {
   if (result?.inquiryAccepted === true) trackEvent("generate_lead", { form_id: formId });
 }

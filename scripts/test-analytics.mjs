@@ -20,7 +20,7 @@ function setup(pathname = '/services/website-builds', gtag) {
 
 test('commercial pages and individual articles are separated from article index and tools', () => {
   const { getContentGroup } = setup();
-  for (const path of ['/', '/work', '/services/google-profile', '/services/lead-response', '/services/website-builds', '/services/chatgpt-business-profile']) {
+  for (const path of ['/', '/work', '/services', '/missoula', '/marketing-audit', '/last-ten', '/services/google-profile', '/services/lead-response', '/services/website-builds', '/services/chatgpt-business-profile']) {
     assert.equal(getContentGroup(path), 'Money pages');
   }
   assert.equal(getContentGroup('/insights/example-post'), 'Blog posts');
@@ -28,7 +28,7 @@ test('commercial pages and individual articles are separated from article index 
 });
 
 test('only accepted inquiries count and no visitor fields or URL query/hash enter payload', () => {
-  for (const form of ['homepage', 'drawer']) {
+  for (const form of ['homepage', 'drawer', 'last-ten']) {
     const tracker = setup();
     for (const result of [null, {}, { ok: true }, { inquiryAccepted: false }, { error: 'failed' }]) tracker.trackAcceptedInquiry(result, form);
     assert.equal(tracker.calls.length, 0);

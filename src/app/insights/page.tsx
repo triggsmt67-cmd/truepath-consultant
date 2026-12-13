@@ -1,29 +1,33 @@
+import { MountainHeading, Ridgeline, Road } from "@/components/Landscape";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Button from "@/components/Button";
 import Link from "next/link";
-import Image from "next/image";
-import { getAllPosts } from "@/lib/wordpress";
-import { serializeJsonLd } from "@/lib/json-ld";
 import { ArrowRight } from "lucide-react";
+import ArticleFinder from "./ArticleFinder";
+import { ReviewInvite } from "@/components/ServiceSections";
+import { getAllPosts } from "@/lib/wordpress";
+import PageSchema from "@/components/PageSchema";
+import { origin, organization } from "@/lib/site-identity";
 import type { Metadata } from "next";
 
+const description = "Practical guides to local search, service websites, missed calls and estimate follow-up for contractors and other service businesses.";
+
 export const metadata: Metadata = {
-  title: "Insights & Field Notes",
-  description: "Practical marketing insights, profit leak diagnostics, and conversion advice written specifically for trade contractors and owner-operators.",
+  title: "Marketing Articles for Service Businesses",
+  description,
   alternates: {
     canonical: "/insights",
   },
   openGraph: {
-    title: "Insights & Field Notes",
+    title: "Marketing Articles for Service Businesses",
     description: "Practical marketing insights and conversion advice for trade contractors and owner-operators.",
     url: "https://truepath406.com/insights",
     type: "website",
-    images: [{ url: "/images/decision-partner-final.jpg", width: 1200, height: 630, alt: "True Path Digital marketing insights for service businesses" }],
+    images: [{ url: "/images/decision-partner-final.jpg", width: 1024, height: 768, alt: "True Path Digital marketing insights for service businesses" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Insights & Field Notes | True Path Digital",
+    title: "Marketing Articles for Service Businesses | True Path Digital",
     description: "Practical marketing insights and conversion advice for trade contractors.",
     images: ["/images/decision-partner-final.jpg"],
   },
@@ -45,6 +49,7 @@ function formatDate(dateString: string): string {
   if (!dateString) return "";
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
+    timeZone: "UTC",
     month: "long",
     day: "numeric",
     year: "numeric"
@@ -54,127 +59,48 @@ function formatDate(dateString: string): string {
 export default async function InsightsPage() {
   const posts = await getAllPosts();
 
-  const blogCollectionSchema = {
-    "@context": "https://schema.org",
+  const blog = {
     "@type": "Blog",
-    "@id": "https://truepath406.com/insights#blog",
-    name: "True Path Digital Insights & Field Notes",
-    description: "Practical marketing insights, profit leak diagnostics, and conversion advice written specifically for trade contractors.",
-    url: "https://truepath406.com/insights",
-    inLanguage: "en-US",
-    isPartOf: {
-      "@id": "https://truepath406.com/#website",
-    },
-    publisher: {
-      "@id": "https://truepath406.com/#business",
-    },
-    blogPost: posts.slice(0, 20).map((post) => ({
-      "@type": "BlogPosting",
-      "@id": `https://truepath406.com/insights/${post.slug}#article`,
-      headline: post.title,
-      url: `https://truepath406.com/insights/${post.slug}`,
-      datePublished: post.date,
-      dateModified: post.modified || post.date,
-      author: {
-        "@id": "https://truepath406.com/#trevor-riggs",
-      },
-    })),
+    "@id": origin + "/insights#blog",
+    name: "True Path Digital Articles & Field Notes",
+    url: origin + "/insights",
+    description,
+    publisher: { "@id": organization["@id"] },
+    blogPost: posts.map(({ slug }) => ({ "@id": origin + "/insights/" + slug + "#article" })),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogCollectionSchema) }}
-      />
+      <PageSchema path="/insights" name={blog.name} description={description} type="CollectionPage" entity={blog} />
       <div className="noise-overlay" />
-      <Header />
-      <main className="flex-1 w-full overflow-hidden pt-32 relative z-10">
-        
-        {/* Hero Section */}
-        <section className="px-6 py-16 md:px-12 md:py-24 border-b border-muted-border">
-          <div className="mx-auto w-full max-w-[1400px]">
-            <div className="text-sm font-medium uppercase tracking-widest text-primary mb-6 flex items-center gap-3">
-              <span className="w-8 h-px bg-primary"></span> Articles & Field Notes
-            </div>
-            <h1 className="font-serif font-medium text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.08] tracking-tight max-w-4xl mb-6">
-              Practical Marketing Insights for Trade Owners.
-            </h1>
-            <p className="text-lg text-muted-text max-w-2xl leading-[1.65]">
-              No agency buzzwords or fluff. Honest articles on diagnostic marketing, profit leaks, website conversion, and local search visibility.
-            </p>
-          </div>
+      <Header overHero />
+      <main className="montana">
+        <MountainHeading label="Articles & tools" title={<>From the first search <em>to the booked job.</em></>}>
+          <p>Practical guides for service business owners on getting found, answering leads, and following up on estimates.</p>
+          <Link href="/checkup" className="group mt-5 inline-flex min-h-11 items-center gap-3 text-base font-medium text-primary underline underline-offset-4">
+            Take the free marketing checkup
+            <ArrowRight size={16} aria-hidden="true" className="shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
+          </Link>
+        </MountainHeading>
+        <section className="stretch paper mist pt-10" aria-label="Article library">
+          <Road bend="river" />
+          {posts.length ? (
+            <ArticleFinder articles={posts.map(post => ({
+              title: post.title,
+              slug: post.slug,
+              date: formatDate(post.date),
+              excerpt: cleanExcerpt(post.excerpt),
+              image: post.featuredImage?.node?.sourceUrl || undefined,
+              alt: post.featuredImage?.node?.altText || undefined,
+            }))} />
+          ) : <p className="text-muted-text">No articles published yet.</p>}
+          <Ridgeline horizon="dusk" />
         </section>
-
-        {/* Articles Grid */}
-        <section className="px-6 py-20 md:px-12 md:py-32 bg-surface-alt">
-          <div className="mx-auto w-full max-w-[1400px]">
-            {posts.length === 0 ? (
-              <div className="text-center py-20">
-                <p className="text-muted-text text-lg">No articles published yet. Check back soon!</p>
-              </div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {posts.map((post) => {
-                  const imageUrl = post.featuredImage?.node?.sourceUrl;
-                  const imageAlt = post.featuredImage?.node?.altText || post.title;
-
-                  return (
-                    <article key={post.id} className="border border-muted-border bg-background p-6 md:p-8 flex flex-col justify-between group hover:border-primary/40 transition-colors">
-                      <div>
-                        {imageUrl && (
-                          <Link href={`/insights/${post.slug}`} className="block relative overflow-hidden mb-6 aspect-video bg-surface-alt border border-muted-border">
-                            <Image 
-                              src={imageUrl} 
-                              alt={imageAlt}
-                              title={imageAlt}
-                              fill
-                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          </Link>
-                        )}
-                        <div className="flex items-center gap-4 text-xs text-muted-text mb-3 uppercase tracking-wider font-medium">
-                          <span>{formatDate(post.date)}</span>
-                        </div>
-                        <h2 className="font-serif text-2xl font-medium text-foreground mb-4 leading-snug group-hover:text-primary transition-colors">
-                          <Link href={`/insights/${post.slug}`}>
-                            {post.title}
-                          </Link>
-                        </h2>
-                        <p className="text-muted-text text-base leading-relaxed mb-6 line-clamp-3">
-                          {cleanExcerpt(post.excerpt)}
-                        </p>
-                      </div>
-
-                      <Link href={`/insights/${post.slug}`} className="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:gap-3 transition-all pt-4 border-t border-muted-border">
-                        Read Full Article <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Bottom Conversion CTA */}
-        <section className="border-t border-muted-border bg-foreground text-background py-24 px-6 md:px-12 text-center">
-          <div className="mx-auto w-full max-w-3xl flex flex-col items-center">
-            <h2 className="font-serif font-medium text-[clamp(2.5rem,4.5vw,4rem)] leading-tight mb-6">
-              Where are you losing jobs?
-            </h2>
-            <p className="text-background/80 text-lg leading-relaxed mb-10 max-w-xl">
-              Request a 15-minute call to talk through where customers might be dropping off and what to look at first.
-            </p>
-            <Button href="/#contact" variant="light">
-              Request a 15-Minute Call
-            </Button>
-          </div>
-        </section>
-
+        <ReviewInvite title="Want a second opinion on your marketing?" action="Request a 15-minute call">
+          Bring a missed call, an open estimate or a report you’re trying to make sense of. I’ll email you to set up a time.
+        </ReviewInvite>
       </main>
-      <Footer />
+      <Footer compact />
     </>
   );
 }

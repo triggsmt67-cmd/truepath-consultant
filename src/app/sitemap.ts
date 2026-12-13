@@ -1,44 +1,67 @@
+import { publicArticleImage } from "@/lib/article-image";
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/wordpress";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://truepath406.com";
 
-  // Static pages
+  // Last significant changes to these pages. Keep CMS dates separate.
+  const siteRevision = "2026-12-12";
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 1,
       images: [
-        `${baseUrl}/images/hero-auto-repair.jpg`,
-        `${baseUrl}/images/decision-partner-final.jpg`,
-        `${baseUrl}/images/demand-leak-audit-final.jpg`,
+        `${baseUrl}/images/true-path-mountain-road.webp`,
+        `${baseUrl}/images/trevor-riggs-author.webp`,
       ],
     },
     {
+      url: `${baseUrl}/missoula`,
+      lastModified: siteRevision,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [`${baseUrl}/images/missoula-dusk.svg`],
+    },
+    {
+      url: `${baseUrl}/marketing-audit`,
+      lastModified: siteRevision,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${baseUrl}/images/true-path-mountain-road.webp`],
+    },
+    {
+      url: `${baseUrl}/services`,
+      lastModified: siteRevision,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/services/google-profile`,
-      lastModified: "2026-11-15",
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 0.9,
       images: [`${baseUrl}/images/google-profile.webp`],
     },
     {
       url: `${baseUrl}/services/website-builds`,
-      lastModified: "2026-11-15",
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 0.9,
       images: [`${baseUrl}/images/website-builds.webp`],
     },
     {
       url: `${baseUrl}/services/lead-response`,
-      lastModified: "2026-11-15",
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 0.9,
       images: [`${baseUrl}/images/lead-response.webp`],
     },
     {
       url: `${baseUrl}/work`,
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 0.7,
       images: [
@@ -50,19 +73,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/services/chatgpt-business-profile`,
-      lastModified: "2026-11-15",
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 0.8,
-      images: [`${baseUrl}/downloads/chatgpt-business-readiness-map.png`],
     },
     {
       url: `${baseUrl}/insights`,
+      lastModified: siteRevision,
       changeFrequency: "weekly",
       priority: 0.8,
-      images: [`${baseUrl}/images/decision-partner-final.jpg`],
     },
     {
       url: `${baseUrl}/checkup`,
+      lastModified: siteRevision,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -82,9 +105,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(post.modified || post.date),
     changeFrequency: "monthly" as const,
     priority: 0.6,
-    ...(post.featuredImage?.node?.sourceUrl
-      ? { images: [post.featuredImage.node.sourceUrl] }
-      : {}),
+    // Next 16 writes image:loc as literal XML, including query separators.
+    images: [publicArticleImage(post.featuredImage?.node?.sourceUrl).replaceAll("&", "&amp;")],
   }));
 
   return [...staticPages, ...blogPages];

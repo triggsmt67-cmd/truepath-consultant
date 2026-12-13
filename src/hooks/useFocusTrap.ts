@@ -6,6 +6,7 @@ const focusableSelector = [
   "a[href]",
   "button:not([disabled])",
   "input:not([disabled]):not([type='hidden'])",
+  "details > summary",
   "select:not([disabled])",
   "textarea:not([disabled])",
   "[tabindex]:not([tabindex='-1'])",
@@ -24,8 +25,12 @@ export function useFocusTrap(
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    function available() {
+      return Array.from(container!.querySelectorAll<HTMLElement>(focusableSelector))
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0);
+    }
     const animationFrame = requestAnimationFrame(() => {
-      container.querySelector<HTMLElement>(focusableSelector)?.focus();
+      available()[0]?.focus({ preventScroll: true });
     });
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -37,10 +42,7 @@ export function useFocusTrap(
 
       if (event.key !== "Tab") return;
 
-      const focusableElements = Array.from(
-        container.querySelectorAll<HTMLElement>(focusableSelector),
-      ).filter((element) => !element.hasAttribute("hidden"));
-
+      const focusableElements = available();
       if (focusableElements.length === 0) {
         event.preventDefault();
         return;
