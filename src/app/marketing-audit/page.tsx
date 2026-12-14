@@ -54,7 +54,7 @@ export default function MarketingAuditPage() {
               <DrawerButton>Request a 15-minute call</DrawerButton>
               <a href="#audit-scope">See all five areas I check <ArrowDown aria-hidden="true" size={17} /></a>
             </div>
-            <p className={styles.note}>There’s no payment to request a call. You can put the plan to work yourself. If you want me to make changes, we’ll price those separately.</p>
+            <p className={styles.note}>The 15-minute call is free. Tell me about one job you wanted that didn’t get booked, and we’ll talk through what happened and whether the audit makes sense for your shop. If you want me to make any of the changes I recommend, including fixes to your Google Business Profile, I’ll quote that work separately.</p>
           </div>
           <AuditSample heading="h2" />
           <Ridgeline horizon="mist" />
