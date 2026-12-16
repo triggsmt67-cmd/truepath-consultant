@@ -10,6 +10,14 @@ import PageSchema from "@/components/PageSchema";
 const faqs = [
   {
     "@type": "Question",
+    "name": "What should I ask a web designer to put in the quote?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick one job you want more of. Say it’s furnace replacements. Ask the designer to put three things in the quote: where the customer starts on their phone, what they see after sending a request, and who at your shop gets it. Before you sign off on the finished site, send a test request from your phone and have that person confirm it came through. If it’s a request, don’t tell the customer they’re booked."
+    }
+  },
+  {
+    "@type": "Question",
     "name": "What does a website project cost, and how long does it take?",
     "acceptedAnswer": {
       "@type": "Answer",
