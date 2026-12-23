@@ -167,8 +167,8 @@ export default function Home() {
             <p className={styles.label}>Marketing audit</p>
             <h2 id="audit-heading">Under the Hood Audit</h2>
             <div className={styles.prose}>
-              <p>I’ll check your Google listing and website, compare them with three local competitors, and trace what happens to calls, requests, and open estimates.</p>
-              <p>You’ll get my findings in writing, a call to go through them together, and a 90-day plan that puts the fixes in order.</p>
+              <p>I’ll check your Google listing and website, compare them with three local competitors, and use any records you share to trace calls and estimates through to booked jobs.</p>
+              <p>I’ll make and test two small fixes we agree on. You’ll get written findings, a 90-day plan and a 30-minute review call.</p>
             </div>
             <div className={styles.price}>
               <span>${auditServiceSchema.offers.price}</span> flat fee
@@ -238,7 +238,7 @@ export default function Home() {
             <h2 id="contact-heading">Let’s look at <em>your last inquiry.</em></h2>
             <div className={styles.prose}>
               <p>Tell me a little about your business. I’ll email you to find a time to talk.</p>
-              <p>In 15 minutes, we’ll go over what happened and decide whether the $750 marketing audit makes sense for you.</p>
+              <p>In 15 minutes, we’ll go over what happened and decide whether the ${auditServiceSchema.offers.price} marketing audit makes sense for you.</p>
             </div>
           </div>
           <div className={styles.form}>

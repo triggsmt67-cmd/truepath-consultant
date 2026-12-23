@@ -132,13 +132,13 @@ export default function ServicesPage() {
           <Road bend="end" />
           <div>
             <h2 className="font-serif text-4xl tracking-tight md:text-5xl">More leads or better follow-up?</h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-text">I’ll trace the steps from a local search to a booked job and give you a 90-day plan for what to fix first.</p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-text">I’ll follow the steps from local search to a booking request, make two small fixes we agree on and give you a written 90-day plan.</p>
             <p className="mt-5 max-w-xl text-muted-text">Already paying an agency?{" "}
               <Link href="/checkup" className="underline underline-offset-4 hover:text-primary">Try the free seven-question checkup</Link>.
             </p>
           </div>
           <Link href="/marketing-audit" className="action-button">
-            See the $750 marketing audit <ArrowRight aria-hidden="true" size={17} />
+            See the ${auditServiceSchema.offers.price} marketing audit <ArrowRight aria-hidden="true" size={17} />
           </Link>
           <Ridgeline horizon="pine" />
         </section>

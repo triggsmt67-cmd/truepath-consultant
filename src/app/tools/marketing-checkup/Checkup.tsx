@@ -1,5 +1,6 @@
 "use client";
 
+import { auditServiceSchema } from "@/lib/marketing-audit";
 import { useRef, useState } from "react";
 import Link from "@/components/SiteLink";
 import Button from "@/components/Button";
@@ -136,7 +137,7 @@ export default function Checkup() {
           <div className={styles.contact}>
             <h3><Link href="/#contact">Talk through your results with Trevor</Link></h3>
             <p className="mt-4">Want me to review your website, Google listing and follow-up?{" "}
-              <Link href="/marketing-audit" className="underline underline-offset-4">See what the $750 marketing audit includes</Link>.
+              <Link href="/marketing-audit" className="underline underline-offset-4">See what the ${auditServiceSchema.offers.price} marketing audit includes</Link>.
             </p>
           </div>
         </section>

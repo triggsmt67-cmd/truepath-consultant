@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const questions = [
   ["What happens on the first call?", "Tell me about the work you want more of and a recent inquiry that went quiet. We’ll talk through what happened and decide whether the audit would help. Requesting a call doesn’t commit you to the audit."],
   ["Do I need ten leads or a tracking system?", "No. The question is a starting point. A recent call, form submission, or open estimate gives us something concrete to discuss. Leave customer names and private details out of the form."],
-  ["Does the price include making the changes?", "The flat fee covers the review, written findings, a call to go through them, and a 90-day plan. You can use the plan yourself. If you want my help making changes, we’ll agree on that work and the price separately."],
+  ["Does the price include making the changes?", "Yes. I’ll make and verify two small fixes we agree on, with up to three hours of work between them. Larger projects are quoted separately. No monthly agreement is required."],
 ];
 
 export default function LastTenPage() {
@@ -53,7 +53,7 @@ export default function LastTenPage() {
             <div className={styles.copy}>
               <RangeLabel>Marketing audit · {price} flat fee</RangeLabel>
               <h1>What happened to <em>your last ten leads?</em></h1>
-              <p className={styles.intro}>I help service business owners find out why inquiries don’t turn into jobs. You get written findings, a review call, and a 90‑day plan that shows what to fix first.</p>
+              <p className={styles.intro}>I help service business owners find out why inquiries don’t turn into jobs. You get two agreed fixes, written findings, a 30-minute review call and a 90‑day plan.</p>
               <a className="action-button" href="#request">Request a 15-minute call <ArrowRight aria-hidden="true" size={18} /></a>
               <p className={styles.note}>Talk with Trevor Riggs before you decide.</p>
             </div>
@@ -67,7 +67,7 @@ export default function LastTenPage() {
             <div>
               <p className={styles.eyebrow}>The Under the Hood Audit</p>
               <h2 id="scope-heading">What to check before <em>you pay for ten more leads.</em></h2>
-              <p>I check your Google listing, website, reviews, and follow-up. I also compare you with three local competitors to see what customers see when they’re deciding who to call.</p>
+              <p>I check your Google listing, website and any follow-up records you share. I also compare you with three local competitors to see what customers see when they’re deciding who to call.</p>
               <div className={styles.proof}>
                 <h3>Customers had the wrong number for Accurate Auto Repair.</h3>
                 <p>The old numbers were still showing up in local searches. We corrected the shop’s listings on Google Maps, Bing, Yelp and other directories.</p>

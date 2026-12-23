@@ -1,3 +1,4 @@
+import { auditServiceSchema } from "@/lib/marketing-audit";
 import { auditLink, checkupLink, serviceLinks } from "./site-links";
 
 // Match the drawer and email to the visitor's subject. Only public
@@ -97,6 +98,6 @@ export function articleNextStep(slug: string) {
     case "agency":
       return checkupLink;
     default:
-      return { href: auditLink.href, name: "See the $750 audit" };
+      return { href: auditLink.href, name: `See the ${auditServiceSchema.offers.price} audit` };
   }
 }

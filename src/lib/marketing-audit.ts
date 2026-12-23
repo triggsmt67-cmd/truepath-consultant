@@ -1,10 +1,11 @@
 export const auditServiceSchema = {
   "@type": "Service",
   "@id": "https://truepath406.com/#under-the-hood-audit",
-  name: "Marketing Audit (Under the Hood Audit)",
+  name: "Marketing Audit for Local Service Businesses",
+  alternateName: "Under the Hood Audit",
   url: "https://truepath406.com/marketing-audit",
   serviceType: "Marketing audit for service businesses",
-  description: "An independent review of a service business's website, Google Business Profile, local visibility, online reputation, and lead response process, including a comparison with three local competitors, written findings, a review call and a 90-day plan.",
+  description: "Review of one priority service in one area, covering up to ten Google, Maps and AI searches, three local competitors, website inquiries and available booking records. Includes two verified fixes, a written 90-day action plan and a 30-minute review call.",
   provider: {
     "@id": "https://truepath406.com/#business",
   },
@@ -15,8 +16,11 @@ export const auditServiceSchema = {
   },
   offers: {
     "@type": "Offer",
+    name: "One-time marketing audit with two agreed fixes",
+    description: "Up to three hours of implementation across both fixes. No monthly commitment. Larger projects are quoted separately.",
+    seller: { "@id": "https://truepath406.com/#business" },
     url: "https://truepath406.com/marketing-audit",
-    price: "750",
+    price: "795",
     priceCurrency: "USD",
   },
 };

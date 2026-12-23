@@ -134,7 +134,7 @@ export default function MissoulaPage() {
           <div className={styles.copy}>
             <h2 id="talk-heading">Which job would you <em>like another shot at?</em></h2>
             <p>Tell me what the customer asked for and where the conversation ended. We can start there on a 15-minute call. If we need the person who answers your phone in on it, I can meet you both at your shop or office in Missoula by appointment.</p>
-            <p>If you want me to go through the whole thing, my <Link href={auditLink.href}>Under the Hood Audit</Link> is ${auditServiceSchema.offers.price}. I’ll compare you with three local competitors, put my findings in writing and walk you through a 90-day plan on a review call. You can do the work yourself or ask me to price it separately.</p>
+            <p>If you want me to go through the whole thing, my <Link href={auditLink.href}>Under the Hood Audit</Link> is ${auditServiceSchema.offers.price}. I’ll compare you with three local competitors, put my findings in writing and walk you through a 90-day plan on a review call. I’ll also make and test two small fixes we agree on, with up to three hours of work between them.</p>
             <div className={styles.actions}>
               <DrawerButton>Request a 15-minute call</DrawerButton>
               <a href="tel:+14068806992">(406) 880-6992</a>
