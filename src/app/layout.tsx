@@ -88,7 +88,6 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`,
           }}
         />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCVKPSGD" />
       </head>
       <body className="font-sans bg-background text-foreground flex flex-col min-h-screen">
         <AnalyticsTracking />

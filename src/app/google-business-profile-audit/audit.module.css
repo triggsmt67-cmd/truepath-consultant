@@ -1,0 +1,119 @@
+.check,
+.plan {
+  overflow-wrap: anywhere;
+}
+.check progress {
+  width: 100%;
+  height: 0.7rem;
+  accent-color: #176156;
+  margin: 1rem 0;
+}
+.check h2,
+.plan h2 {
+  margin: 1rem 0;
+}
+.choices,
+.stats,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.5rem 0;
+}
+.choices button {
+  flex: 1 0 5rem;
+  border: 1px solid #49766a;
+  min-height: 50px;
+  border-radius: 0.3rem;
+  font-weight: 600;
+}
+.choices button:is(:hover, [aria-pressed="true"]) {
+  color: white;
+  background: #174539;
+}
+.check button + button {
+  margin-left: 0.4rem;
+}
+.plan {
+  padding-top: 9rem;
+}
+.plan h1 {
+  margin: 1rem 0;
+}
+.plan > p {
+  max-width: 48rem;
+  font-size: 1.12rem;
+  margin: 0.75rem 0;
+}
+.stats {
+  max-width: 42rem;
+  border-block: 1px solid #adc6ba;
+  padding: 1.4rem 0;
+}
+.stats div {
+  flex: 1;
+}
+.stats strong {
+  display: block;
+  color: #15463b;
+  font-family: var(--book);
+  font-size: 3rem;
+  line-height: 1.1;
+}
+.plan article {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #bdcdc4;
+  max-width: 50rem;
+  break-inside: avoid;
+}
+.plan article strong {
+  color: #88411d;
+}
+.plan aside {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: white;
+  max-width: 50rem;
+}
+.plan a {
+  display: inline-block;
+  margin: 0.6rem 0;
+  color: #75391e;
+}
+@media print {
+  :global(body):has(.plan) :is(header, footer, aside),
+  .controls,
+  .plan ~ section {
+    display: none !important;
+  }
+  :global(body):has(.plan),
+  .plan {
+    background: white !important;
+    color: #152922;
+  }
+  .plan {
+    padding: 0.42in;
+    font-size: 10pt;
+  }
+  .plan h1 {
+    font-size: 23pt;
+    margin: 0.25rem 0;
+  }
+  .plan p,
+  .plan > p {
+    font-size: 10pt;
+    line-height: 1.3;
+    margin: 0.25rem 0;
+  }
+  .plan article,
+  .stats {
+    padding: 0.35rem 0;
+    margin: 0.2rem 0;
+  }
+  .stats strong {
+    font-size: 18pt;
+  }
+}
+:global(body):has(.plan) :global(header) {
+  background-color: #122621;
+}

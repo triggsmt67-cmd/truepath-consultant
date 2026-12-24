@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "./SiteLink";
-import { articlesLink, auditLink, checkupLink, serviceIndex, serviceLinks, workLink } from "@/lib/site-links";
+import { articlesLink, auditLink, checkupLink, qrLink, profileAuditLink, reviewLink, serviceIndex, serviceLinks, workLink } from "@/lib/site-links";
 import styles from "./Navigation.module.css";
 
 type Destination = { href: string; name: string };
@@ -10,7 +10,7 @@ const navigation: (Destination & { pages?: Destination[] })[] = [
   { ...serviceIndex, name: "Services", pages: [serviceIndex, ...Object.values(serviceLinks)] },
   auditLink,
   workLink,
-  { ...articlesLink, name: "Articles & Tools", pages: [articlesLink, checkupLink] },
+  { ...articlesLink, name: "Articles & Tools", pages: [articlesLink, qrLink, reviewLink, profileAuditLink, checkupLink] },
 ];
 
 export default function Navigation({ onNavigate }: { onNavigate?: () => void }) {

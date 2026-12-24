@@ -4,6 +4,99 @@ A high-performance marketing consultancy website for **True Path Digital**, buil
 
 **Live:** [truepath406.com](https://truepath406.com)
 
+## Review materials and Google Business Profile checklist — release configuration
+
+The tools use the dedicated True Path Redis database. Preview and production share spend limits and cached results.
+
+- `/google-review-link-generator` accepts a direct Google review URL without an
+  account or server lookup. Logos, artwork, messages and QR generation stay in the
+  browser. Test the listing on a signed-in phone before printing. The QR points
+  directly to Google. Test again after a listing changes or merges.
+- With live comparisons enabled, the same protected API accepts the `link` action.
+  The generator adds five searches per network per UTC day and separate estimated
+  Maps limits of $0.20/day and $3/month. It shares the per-minute request limits.
+  A cached result can serve repeated lookups for 30 minutes. Both tools together
+  budget $8/month for DataForSEO at the current rates. Provider billing can differ.
+- `/google-business-profile-audit` is a client-side ten-question self-check. It
+  uses no API and routes visitors to `/marketing-audit` after the printable plan.
+- Verified locally with a saved Benchmark listing and a direct review URL. Decoded
+  the PNG and PDF QR codes at 150 dpi. Samples live in `outputs/review-materials`.
+  The plan uses hypothetical answers. No public release or live review submission.
+- [ ] Before release, verify signed-in Google review destinations on mobile and
+  desktop, including a service-area listing. Print and scan a physical proof.
+  Keep testing with dedicated Redis and DataForSEO settings.
+- [ ] After launch, ask qualified inquiries which tool helped them. Review actual
+  sales contribution, support time and provider charges before funding more tools.
+
+## Future to-dos for the Google review comparison
+
+### December 23, 2026 checkpoint
+
+[Protected Vercel preview](https://truepath-consultant-ainmmabqn-trevor-riggs-projects.vercel.app/google-review-comparison)
+is ready for review. Choose **Explore an example report**. The preview explicitly
+sets `REVIEW_LIVE=false`. No production release or GitHub push. Keep this
+tool free with no email or sign-up. Do not promote this example-only build.
+
+### Upstash Free and protected preview — December 23, 2026
+
+- [x] Created dedicated Upstash Free database `truepath-review-tools` in Oregon
+  with eviction off. The United Formulas database is separate and unchanged.
+- [x] Added `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to ignored
+  local settings and verified sensitive Preview-only variables on Vercel
+  project `truepath-consultant`. Production is unchanged.
+- [x] Ran `TEST_REVIEW_REDIS=1 node --env-file=.env.local --test scripts/test-review*.mjs`.
+  The opt-in test uses live Redis with isolated temporary keys and simulated
+  DataForSEO responses. Two workers shared limits and reused one completed
+  report. Verified one increment and 90-day expiry. Separately replayed saved
+  Benchmark data for four listings (77 reviews) and verified the QR Place ID.
+- [x] Configured DataForSEO login and password as sensitive Preview-only variables.
+  [Protected Benchmark preview](https://truepath-consultant-ckggm3nnu-trevor-riggs-projects.vercel.app/google-review-comparison)
+  used a deployment-specific `REVIEW_LIVE=true`. No production release.
+- [x] Fresh Preview API test for Benchmark Automotive, brake repair in Missoula,
+  returned 77 reviews across four profiles. Repeating the same start request
+  returned the same key. UTC 2026-12-24 counters moved from zero to one
+  completion and 16,000 estimated USD millionths ($0.016). Browser display
+  used a local replay of the protected responses. Storage failure tested separately
+  with simulated failure. The aggregate expires after 90 days.
+- [x] Verified shared limits using isolated test traffic and simulated provider
+  responses. Checked five QR lookups, four searches and two new reports per network per UTC day,
+  30 POST requests per minute per network, 240 per minute sitewide and estimated
+  spend limits of $0.25 per UTC day and $5 per UTC month. Never load-test paid endpoints.
+- [ ] Review the unpublished **Review comparison POST burst** Vercel Firewall
+  draft. It logs traffic above 90 POSTs per IP per 60 seconds on
+  `/api/review-comparison` only. It does not block bots. Check the diff and
+  legitimate polling before approving a rollout. Review logged bursts before
+  switching to enforcement.
+- [x] Trevor approved production. Configured sensitive production settings for
+  Upstash and DataForSEO, including `REVIEW_LIVE=true`. Keep
+  `REVIEW_LIVE=false` available as the fallback to example mode.
+
+### Completed preview checks
+
+- [x] Confirmed funded balance. The four comparisons used eight Maps calls at
+  $0.002 each and 16 priority review requests at $0.003 each. Posted charges
+  were $0.064. Observed balance change was $0.061. Keep budgeting $0.016 per
+  full comparison and check prices before increasing limits.
+- [x] Tested Benchmark Automotive (Missoula), Greatfalls Heating and Air
+  (Great Falls), Confluence Plumbing (Lolo) and Double L Roofing (Hamilton).
+  Two name results lacked a public street address. Verified profile IDs,
+  totals, ratings, latest dates and sample sizes against provider responses.
+  Checked service wording against customer text. Across 16 listings, 15
+  returned histories with 261 entries. Montana Roof Man had no usable history.
+  Its missing values display as unavailable. Local PDFs are in
+  `outputs/review-comparison-2026-12-23/` and stay out of the deployment.
+- [x] Added progress feedback, explicit selection for ambiguous listings,
+  retry protection and an aggregate completion counter. No visitor identifiers
+  or search terms enter the count. Google Analytics stays off this tool.
+- [x] Ran `node --test scripts/test-review-*.mjs` (12 tests), including
+  missing profiles, credits, timeouts, partial results, duplicate requests,
+  a simulated 1,000-request burst and unavailable storage. Tested spending and
+  duplicate completion logic locally with simulated Redis commands.
+- [x] Build, lint and 11 SEO tests passed. Checked the protected preview's
+  example, canonical, title, structured data, sitemap and links. Replayed
+  saved responses in the browser at 320, 390, 768 and 1440 pixels without
+  additional purchases. Checked charts, accessibility and two-page print output.
+
 ## SEO improvement checklist
 
 Updated November 15, 2026. Work through these steps in order and update the

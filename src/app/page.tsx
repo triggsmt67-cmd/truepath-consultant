@@ -118,6 +118,9 @@ export default function Home() {
             <div>
               <h3>Check your last ten inquiries.</h3>
               <p className={styles.prose}>Pick ten recent calls and messages. For each one, write down the last thing that happened and who’s responsible for the next step.</p>
+              <Link href="/insights#tools" className={styles.textLink}>
+                Free tools for checking your Google listing and reviews <ArrowRight size={17} aria-hidden="true" />
+              </Link>
             </div>
             <div className={styles.questions}>
               {questions.map(({ title, check, href, guide }) => (

@@ -50,7 +50,7 @@ export default function ArticleFinder({ articles }: { articles: Article[] }) {
           const lead = index === 0 && !query.trim();
           return (
             <article key={slug} className={lead ? "col-span-full border-b border-muted-border pb-12" : ""}>
-              <Link href={`/insights/${slug}`} aria-labelledby={"post-" + slug} className={`group flex h-full flex-col gap-6 ${lead ? "lg:flex-row lg:items-center lg:gap-[var(--column-gap)]" : ""}`}>
+              <div className={`group relative flex h-full flex-col gap-6 ${lead ? "lg:flex-row lg:items-center lg:gap-[var(--column-gap)]" : ""}`}>
                 <div className={`relative aspect-video shrink-0 overflow-hidden bg-surface-alt ${lead ? "lg:w-1/2" : ""}`}>
                   <Image
                     src={image || "/images/true-path-mountain-road.webp"}
@@ -62,13 +62,15 @@ export default function ArticleFinder({ articles }: { articles: Article[] }) {
                 </div>
                 <div className="flex flex-1 flex-col">
                   <p className="mb-3 text-xs font-medium tracking-wider text-primary uppercase">{lead && "Latest article · "}{date}</p>
-                  <h2 id={"post-" + slug} className={`mb-3 font-serif leading-[1.12] tracking-tight text-pretty transition-colors group-hover:text-primary ${lead ? "max-w-3xl text-4xl xl:text-5xl" : "text-[1.75rem]"}`}>{title}</h2>
+                  <h2 id={"post-" + slug} className={`mb-3 font-serif leading-[1.12] tracking-tight text-pretty group-hover:text-primary ${lead ? "max-w-3xl text-4xl xl:text-5xl" : "text-[1.75rem]"}`}>
+                    <Link href={`/insights/${slug}`} className="after:absolute after:inset-0 after:z-10 focus-visible:underline">{title}</Link>
+                  </h2>
                   <p className={`mb-5 leading-relaxed text-muted-text ${lead ? "max-w-2xl line-clamp-4 lg:text-lg" : "line-clamp-3"}`}>{excerpt}</p>
                   <span className="mt-auto inline-flex items-center gap-3 text-sm font-medium text-primary">
                     Read article <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </div>
-              </Link>
+              </div>
             </article>
           );
         })}

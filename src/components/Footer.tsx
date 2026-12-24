@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "./SiteLink";
-import { auditLink, checkupLink, serviceIndex, serviceLinks } from "@/lib/site-links";
+import { auditLink, checkupLink, qrLink, profileAuditLink, reviewLink, serviceIndex, serviceLinks } from "@/lib/site-links";
 
 export default function Footer({ compact = false }: { compact?: boolean }) {
   return (
@@ -34,6 +34,9 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
             <li><Link href="/#credibility" className="hover:text-primary transition-colors">About Trevor</Link></li>
             <li><Link href="/work" className="hover:text-primary transition-colors">Client case studies</Link></li>
             <li><Link href="/insights" className="hover:text-primary transition-colors">Articles</Link></li>
+            <li><Link href={qrLink.href} className="hover:text-primary transition-colors">{qrLink.name}</Link></li>
+            <li><Link href={reviewLink.href} className="hover:text-primary transition-colors">{reviewLink.name}</Link></li>
+            <li><Link href={profileAuditLink.href} className="hover:text-primary transition-colors">{profileAuditLink.name}</Link></li>
             <li><Link href={checkupLink.href} className="hover:text-primary transition-colors">{checkupLink.name}</Link></li>
           </ul>
         </nav>

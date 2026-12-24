@@ -45,6 +45,9 @@ export default function CheckupPage() {
           <div className={styles.main}><Checkup /></div>
           <Ridgeline horizon="pine" />
         </section>
+        <p className="stretch paper print:hidden py-8">
+          If your report shows more Maps views but the phone is quiet, <a className="underline underline-offset-4" href="/google-business-profile-audit">check the call and request links on your Google Business Profile</a>.
+        </p>
       </main>
       <div className={styles.siteChrome}><Footer compact /></div>
     </div>

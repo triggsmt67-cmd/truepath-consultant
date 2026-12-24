@@ -6,6 +6,7 @@ import Button from "@/components/Button";
 import { ReviewInvite } from "@/components/ServiceSections";
 import { MountainSky, RangeLabel, Ridgeline, Road } from "@/components/Landscape";
 import Link from "@/components/SiteLink";
+import { profileAuditLink, qrLink, reviewLink } from "@/lib/site-links";
 import Image from "next/image";
 import { getPostBySlug, getAllPosts, getPostSeoTitle } from "@/lib/wordpress";
 import { articleInvitation, sanitizeWordPressHtml } from "@/lib/wordpress-content";
@@ -305,7 +306,17 @@ export default async function SingleInsightPage({
 
             {post.slug === "google-profile-is-killing-your-local-visibility" && (
               <p className="mt-8 border-l-2 border-primary pl-5 text-lg leading-relaxed">
-                Run a business in Missoula? <Link href="/missoula" className="text-primary underline underline-offset-4">See how I work with local owners</Link> to compare what shows up on Google with what actually gets booked.
+                <Link href={profileAuditLink.href} className="text-primary underline underline-offset-4">Check your Google Business Profile</Link> for the service you want customers to find. Run a business in Missoula? <Link href="/missoula" className="text-primary underline underline-offset-4">See how I work with local owners</Link> to compare what shows up on Google with what actually gets booked.
+              </p>
+            )}
+            {post.slug === "reviews-feel-awkward-when-theres-no-process" && (
+              <p className="mt-8 border-l-2 border-primary pl-5 text-lg leading-relaxed">
+                Ready to send that first request? <Link href={qrLink.href} className="text-primary underline underline-offset-4">Create a Google review link and QR code</Link> for your next invoice. Then <Link href={reviewLink.href} className="text-primary underline underline-offset-4">compare your recent reviews with local competitors</Link>.
+              </p>
+            )}
+            {post.slug === "local-service-business-google-visibility" && (
+              <p className="mt-8 border-l-2 border-primary pl-5 text-lg leading-relaxed">
+                How recent are your reviews? <Link href={reviewLink.href} className="text-primary underline underline-offset-4">Compare Google reviews with local competitors</Link> and see which jobs your customers mention. Free, no email required.
               </p>
             )}
             {/* FAQ Section */}

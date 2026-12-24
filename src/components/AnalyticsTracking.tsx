@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { privateTools } from "@/lib/site-links";
 import { getContentGroup, trackEvent } from "@/lib/analytics";
 
 export default function AnalyticsTracking() {
   const pathname = usePathname();
+  const privateTool = privateTools.includes(pathname);
   const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
@@ -17,6 +19,7 @@ export default function AnalyticsTracking() {
   }, [pathname]);
 
   useEffect(() => {
+    if (privateTool) return;
     const onClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
       const link = event.target.closest("a[href]");
@@ -28,7 +31,7 @@ export default function AnalyticsTracking() {
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, []);
+  }, [privateTool]);
 
-  return null;
+  return privateTool ? null : <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCVKPSGD" />;
 }

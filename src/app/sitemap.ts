@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: siteRevision,
+      lastModified: "2026-12-23",
       changeFrequency: "monthly",
       priority: 1,
       images: [
@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/services/google-profile`,
-      lastModified: siteRevision,
+      lastModified: "2026-12-23",
       changeFrequency: "monthly",
       priority: 0.9,
       images: [`${baseUrl}/images/google-profile.webp`],
@@ -79,13 +79,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/insights`,
-      lastModified: siteRevision,
+      lastModified: "2026-12-23",
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    { url: `${baseUrl}/google-review-link-generator`, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/google-review-comparison`, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/google-business-profile-audit`, lastModified: "2026-12-23", changeFrequency: "monthly", priority: 0.8 },
     {
       url: `${baseUrl}/checkup`,
-      lastModified: siteRevision,
+      lastModified: "2026-12-23",
       changeFrequency: "monthly",
       priority: 0.7,
     },

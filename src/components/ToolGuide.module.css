@@ -1,0 +1,29 @@
+.guide {
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.guide > h2 {
+  max-width: 30ch;
+}
+.guide > p {
+  max-width: 68ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+.guide ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.guide li {
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+.guide svg {
+  color: var(--rust);
+  margin-bottom: 1rem;
+}
+.guide li p {
+  margin-top: 0.75rem;
+}

@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import ts from 'typescript';
 import sanitizeHtml from 'sanitize-html';
 
+const googleTools = ['/google-review-comparison', '/google-review-link-generator', '/google-business-profile-audit'];
 const source = ts.transpileModule(readFileSync('src/lib/wordpress-content.ts', 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
 }).outputText;
@@ -167,7 +168,7 @@ function validatePageGraph(html, url) {
   if (pathname !== '/' && pathname !== '/last-ten') {
     const list = nodes.get(page.breadcrumb['@id']);
     assert.equal(list['@type'], 'BreadcrumbList');
-    const parent = pathname.startsWith('/services/') ? '/services' : pathname.startsWith('/insights/') ? '/insights' : '';
+    const parent = pathname.startsWith('/services/') ? '/services' : (pathname.startsWith('/insights/') || googleTools.includes(pathname)) ? '/insights' : '';
     const urls = parent ? [origin, origin + parent, url] : [origin, url];
     assert.deepEqual(list.itemListElement.map(step => step.item), urls, url);
     list.itemListElement.forEach((step, index) => {
@@ -202,7 +203,7 @@ function validatePageGraph(html, url) {
     const audit = nodes.get(origin + '/#under-the-hood-audit');
     assert.equal(audit.offers.url, origin + '/marketing-audit');
     assert.equal(audit.offers.priceCurrency, 'USD');
-    assert.equal(String(audit.offers.price), '750');
+    assert.equal(String(audit.offers.price), '795');
     assert.ok(visible.includes('$' + audit.offers.price));
   }
   if (pathname === '/missoula') {
@@ -216,12 +217,21 @@ function validatePageGraph(html, url) {
     assert.match(visible, /Booking rate calculator/);
     assert.match(visible, /Try an example/);
     assert.equal((main.match(/inputMode="numeric"/gi) || []).length, 5);
-    assert.match(visible, /\$750/);
+    assert.match(visible, /\$795/);
   }
   if (pathname.startsWith('/services/') || pathname === '/marketing-audit' || pathname === '/missoula') {
     assert.equal(entity['@type'], 'Service');
     assert.equal(entity.url, url);
     assert.equal(nodes.get(entity.provider['@id']), business);
+  }
+  if (googleTools.includes(pathname)) {
+    assert.equal(page.isAccessibleForFree, true);
+    assert.equal(entity['@type'], 'WebApplication');
+    assert.equal(entity.url, url);
+    assert.equal(String(entity.offers.price), '0');
+    assert.equal(nodes.get(entity.publisher['@id']), business);
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtm\.js/);
+    if (pathname === '/google-review-comparison') assert.match(visible, /No email, phone number or sign-up required/);
   }
   if (pathname === '/checkup') assert.equal(page.isAccessibleForFree, true);
   if (pathname.startsWith('/insights/')) {
@@ -261,6 +271,7 @@ test('production sitemap, pages, metadata, internal links and redirects', { skip
   // Only page loc elements, excluding image:loc.
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.ok(urls.includes(`${canonicalOrigin}/checkup`));
+  for (const path of googleTools) assert.ok(urls.includes(canonicalOrigin + path));
   assert.ok(urls.includes(`${canonicalOrigin}/services`));
   assert.ok(urls.includes(`${canonicalOrigin}/marketing-audit`));
   assert.ok(urls.includes(`${canonicalOrigin}/missoula`));
@@ -281,7 +292,7 @@ test('production sitemap, pages, metadata, internal links and redirects', { skip
   assert.match(campaignHtml, /id="request"/);
   assert.match(campaignHtml, /name="challenge"/);
   assert.match(campaignHtml, /href="\/privacy-policy"/);
-  assert.match(campaignHtml, /\$750/);
+  assert.match(campaignHtml, /\$795/);
   assert.equal((campaignHtml.match(/<h1(?:\s|>)/g) || []).length, 1);
   const preview = await get('/last-ten/share');
   assert.equal(preview.status, 200);
@@ -316,6 +327,37 @@ test('production sitemap, pages, metadata, internal links and redirects', { skip
     entities.set(parsed.pathname, validatePageGraph(html, url));
     pages.set(parsed.pathname, html);
   }
+  // Check server-rendered body links separately from repeated site navigation.
+  const outgoing = new Map();
+  const incoming = new Map([...pages.keys()].map(path => [path, new Set()]));
+  for (const [path, html] of pages) {
+    const targets = new Set();
+    outgoing.set(path, targets);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    for (const [, href] of main.matchAll(/<a\b[^>]*\shref="(\/[^"?#]*)/g)) {
+      if (href !== path && pages.has(href)) {
+        targets.add(href);
+        incoming.get(href).add(path);
+      }
+    }
+  }
+  const depth = new Map([['/', 0]]);
+  for (const [source, distance] of depth) {
+    for (const target of outgoing.get(source)) {
+      if (!depth.has(target)) depth.set(target, distance + 1);
+    }
+  }
+  for (const [path, sources] of incoming) {
+    assert.ok(depth.has(path), 'No content path from homepage to ' + path);
+    assert.ok(sources.size, 'No contextual link to ' + path);
+    if (googleTools.includes(path)) {
+      assert.ok(depth.get(path) <= 2, 'Tool buried more than two clicks deep: ' + path);
+      for (const source of ['/insights', '/services/google-profile', ...googleTools]) {
+        if (source !== path) assert.ok(sources.has(source), source + ' should link to ' + path);
+      }
+      assert.ok([...sources].some(source => source.startsWith('/insights/')), 'Missing article link to ' + path);
+    }
+  }
   const nav = new Map([
     ['My Work', '/work'],
     ['Services', '/services'],
@@ -334,7 +376,7 @@ test('production sitemap, pages, metadata, internal links and redirects', { skip
     for (const [label, href] of nav) {
       assert.match(header, new RegExp(`<a\\b[^>]*\\bhref="${href}"[^>]*>${label}</a>`), `${path} → ${label}`);
     }
-    for (const target of [...services, '/checkup']) {
+    for (const target of [...services, '/checkup', ...googleTools]) {
       assert.ok(header.includes('href="' + target + '"'), path + ' missing header link to ' + target);
       assert.ok(footer.includes('href="' + target + '"'), path + ' missing footer link to ' + target);
     }

@@ -1,5 +1,6 @@
 // Short link labels for the guides we recommend. The sitemap test checks these destinations.
 export const guideLabels = {
+  "fewer-calls-from-google-check-where-requests-land": "Fewer calls from Google? Check where requests land",
   "the-leak-every-home-service-business-should-measure": "How to measure jobs lost to missed calls",
   "wrong-google-review-business-reputation": "What to do about a wrong Google review",
   "hvac-diagnostic-fee-on-website": "Should you publish your HVAC diagnostic fee?",
@@ -85,6 +86,7 @@ export const relatedArticles: Record<string, readonly Guide[]> = {
     "home-service-booking",
   ],
   "google-profile-is-killing-your-local-visibility": [
+    "fewer-calls-from-google-check-where-requests-land",
     "local-service-business-google-visibility",
     "wrong-google-review-business-reputation",
   ],

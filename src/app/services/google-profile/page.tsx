@@ -1,4 +1,4 @@
-import { serviceLinks } from "@/lib/site-links";
+import { serviceLinks, profileAuditLink, qrLink, reviewLink } from "@/lib/site-links";
 import { origin, organization } from "@/lib/site-identity";
 import { Ridgeline, Road } from "@/components/Landscape";
 import Header from "@/components/Header";
@@ -273,7 +273,8 @@ export default function GoogleProfilePage() {
                 ))}
               </div>
             </details>
-            <p className="max-w-3xl mt-8 leading-relaxed text-muted-text">Did someone leave you a review for a job you never did? <Link href="/insights/wrong-google-review-business-reputation" className="underline underline-offset-4 decoration-primary hover:text-primary">Here’s what I’d check before replying</Link>.</p>
+            <p className="max-w-3xl mt-8 leading-relaxed text-muted-text">Start with a <Link href={profileAuditLink.href} className="underline underline-offset-4 hover:text-primary">free Google Business Profile audit</Link>. If the listing looks right, <Link href={reviewLink.href} className="underline underline-offset-4 hover:text-primary">compare reviews with nearby competitors</Link>. If your staff still searches for the link after every job, <Link href={qrLink.href} className="underline underline-offset-4 hover:text-primary">make a reusable review link and QR code</Link>.</p>
+            <p className="max-w-3xl mt-4 text-muted-text">Did someone leave you a review for a job you never did? <Link href="/insights/wrong-google-review-business-reputation" className="underline underline-offset-4 decoration-primary hover:text-primary">Here’s what I’d check before replying</Link>.</p>
             <p className="max-w-3xl mt-4 leading-relaxed text-muted-text">If you’re working on this yourself, here’s <Link href="/insights/google-profile-is-killing-your-local-visibility" className="underline underline-offset-4 decoration-primary hover:text-primary">how I check a missing service on Google Maps</Link>. You can also <a href="/downloads/google-business-profile-website-planning-map.png" className="underline underline-offset-4 decoration-primary hover:text-primary">open the website planning map</a> to see which page should answer each customer question.</p>
           </div>
           <Ridgeline horizon="pine" />

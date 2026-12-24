@@ -1,7 +1,8 @@
 import { MountainHeading, Ridgeline, Road } from "@/components/Landscape";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
+import { googleTools } from "@/lib/site-links";
 import { ArrowRight } from "lucide-react";
 import ArticleFinder from "./ArticleFinder";
 import { ReviewInvite } from "@/components/ServiceSections";
@@ -10,16 +11,16 @@ import PageSchema from "@/components/PageSchema";
 import { origin, organization } from "@/lib/site-identity";
 import type { Metadata } from "next";
 
-const description = "Practical guides to local search, service websites, missed calls and estimate follow-up for contractors and other service businesses.";
+const description = "Check your Google Business Profile, compare reviews and make a review QR code for free. Read practical guides to missed calls, service websites and estimates.";
 
 export const metadata: Metadata = {
-  title: "Marketing Articles for Service Businesses",
+  title: "Free Marketing Tools & Guides for Service Businesses",
   description,
   alternates: {
     canonical: "/insights",
   },
   openGraph: {
-    title: "Marketing Articles for Service Businesses",
+    title: "Free Marketing Tools & Guides for Service Businesses",
     description: "Practical marketing insights and conversion advice for trade contractors and owner-operators.",
     url: "https://truepath406.com/insights",
     type: "website",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marketing Articles for Service Businesses | True Path Digital",
+    title: "Free Marketing Tools & Guides for Service Businesses | True Path Digital",
     description: "Practical marketing insights and conversion advice for trade contractors.",
     images: ["/images/decision-partner-final.jpg"],
   },
@@ -62,7 +63,7 @@ export default async function InsightsPage() {
   const blog = {
     "@type": "Blog",
     "@id": origin + "/insights#blog",
-    name: "True Path Digital Articles & Field Notes",
+    name: "True Path Digital Articles & Tools",
     url: origin + "/insights",
     description,
     publisher: { "@id": organization["@id"] },
@@ -82,6 +83,19 @@ export default async function InsightsPage() {
             <ArrowRight size={16} aria-hidden="true" className="shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
           </Link>
         </MountainHeading>
+        <section id="tools" aria-labelledby="tools-heading" className="stretch paper scroll-mt-24 py-12">
+          <h2 id="tools-heading" className="font-serif text-4xl tracking-tight">Free tools for Google Maps and reviews</h2>
+          <ul className="mt-7 grid gap-7 md:grid-cols-3">
+            {googleTools.map(({ href, label, task }) => (
+              <li key={href} className="border-t border-muted-border pt-4">
+                <Link href={href} className="inline-flex items-center gap-2 min-h-11 text-primary font-medium underline underline-offset-4">
+                  {label} <ArrowRight size={16} aria-hidden className="shrink-0" />
+                </Link>
+                <p className="mt-2 text-muted-text leading-relaxed">{task}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section className="stretch paper mist pt-10" aria-label="Article library">
           <Road bend="river" />
           {posts.length ? (
