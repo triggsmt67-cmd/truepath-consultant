@@ -28,11 +28,12 @@ export function code(link: string) {
       if (m.get(r, col)) g.fillRect((col + 4) * unit, (r + 4) * unit, unit, unit);
   return c;
 }
-export function artwork(d: Design) {
+export function artwork(d: Design, previewQR?: HTMLCanvasElement) {
   const card = d.format === "cards",
     small = d.format === "counter";
-  const w = card ? 1050 : small ? 1500 : 2550,
-    h = card ? 600 : small ? 2100 : 3300;
+  // The proof is at most 336 CSS pixels wide. Keep the full 300 dpi for export.
+  const w = previewQR ? (card ? 840 : small ? 800 : 850) : card ? 1050 : small ? 1500 : 2550;
+  const h = Math.round(w * (card ? 4 / 7 : small ? 7 / 5 : 22 / 17));
   const c = canvas(w, h),
     g = c.getContext("2d")!;
   g.fillStyle = "#ffffff";
@@ -85,7 +86,7 @@ export function artwork(d: Design) {
   }
   function qr(x: number, y: number, width: number) {
     g.imageSmoothingEnabled = false;
-    g.drawImage(code(d.link), x, y, width, width);
+    g.drawImage(previewQR ?? code(d.link), x, y, width, width);
     g.imageSmoothingEnabled = true;
     g.strokeStyle = ink + "55";
     g.lineWidth = 1.5;
@@ -159,8 +160,12 @@ export async function pdf(d: Design) {
   const { PDFDocument, rgb } = await import("pdf-lib");
   const doc = await PDFDocument.create();
   doc.setTitle(d.name + " • Google review " + d.format);
-  const page = doc.addPage([612, 792]),
-    asset = await doc.embedPng(artwork(d).toDataURL());
+  await document.fonts.ready;
+  const png = await new Promise<Blob>((resolve, reject) => {
+    artwork(d).toBlob(blob => blob ? resolve(blob) : reject(new Error("Unable to encode print artwork.")));
+  });
+  const page = doc.addPage([612, 792]);
+  const asset = await doc.embedPng(await png.arrayBuffer());
   const wide = d.format === "letter",
     cards = d.format === "cards";
   const width = wide ? 612 : cards ? 252 : 360,

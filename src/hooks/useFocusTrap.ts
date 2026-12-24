@@ -16,6 +16,7 @@ export function useFocusTrap(
   containerRef: RefObject<HTMLElement | null>,
   isActive: boolean,
   onEscape: () => void,
+  toggleRef?: RefObject<HTMLElement | null>,
 ) {
   useEffect(() => {
     if (!isActive || !containerRef.current) return;
@@ -25,6 +26,7 @@ export function useFocusTrap(
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    const toggle = toggleRef?.current;
     function available() {
       return Array.from(container!.querySelectorAll<HTMLElement>(focusableSelector))
         .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0);
@@ -48,6 +50,8 @@ export function useFocusTrap(
         return;
       }
 
+      // The mobile close button sits in the header, just outside the overlay.
+      if (toggle && toggle.getClientRects().length) focusableElements.unshift(toggle);
       const firstElement = focusableElements[0];
       const lastElement = focusableElements[focusableElements.length - 1];
 
@@ -65,7 +69,7 @@ export function useFocusTrap(
     return () => {
       cancelAnimationFrame(animationFrame);
       document.removeEventListener("keydown", handleKeyDown);
-      previouslyFocused?.focus();
+      (toggle ?? previouslyFocused)?.focus({ preventScroll: true });
     };
-  }, [containerRef, isActive, onEscape]);
+  }, [containerRef, isActive, onEscape, toggleRef]);
 }

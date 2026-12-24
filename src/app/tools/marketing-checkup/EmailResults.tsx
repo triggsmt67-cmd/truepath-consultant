@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Button from "@/components/Button";
 import type { Answer } from "@/lib/marketing-checkup";
 import styles from "./checkup.module.css";

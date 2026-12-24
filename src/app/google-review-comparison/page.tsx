@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { toolLibrary } from "@/lib/site-links";
 import ToolGuide from "@/components/ToolGuide";
 import { Star, CalendarDays, MessageSquareText } from "lucide-react";

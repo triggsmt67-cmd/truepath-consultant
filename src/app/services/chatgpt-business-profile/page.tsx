@@ -1,7 +1,7 @@
 import { serviceLinks } from "@/lib/site-links";
 import { MountainSky, Ridgeline, Road } from "@/components/Landscape";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DrawerButton from "@/components/DrawerButton";

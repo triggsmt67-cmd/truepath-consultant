@@ -4,7 +4,7 @@ import PageSchema from "@/components/PageSchema";
 import { RangeLabel, Ridgeline, Road } from "@/components/Landscape";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { serviceLinks } from "@/lib/site-links";
 import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";

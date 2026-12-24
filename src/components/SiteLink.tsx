@@ -1,14 +1,31 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, type ComponentPropsWithoutRef } from "react";
 import { privateTools } from "@/lib/site-links";
-import type { ComponentPropsWithoutRef } from "react";
 
 type Props = ComponentPropsWithoutRef<"a"> & { href: string };
 
-// The router can reuse a previous fragment on repeat visits (e.g. /#audit#contact).
-// Use browser navigation for these two pages, including links back to their tops.
-export default function SiteLink({ href, ...props }: Props) {
-  // Start a clean document so an existing tag manager cannot follow visitors into the tool.
+export default function SiteLink({ href, onMouseEnter, onFocus, ...props }: Props) {
+  const current = usePathname();
+  const [intent, setIntent] = useState(false);
   const [path] = href.split(/[?#]/);
-  if (path === "/" || path === "/work" || privateTools.includes(path)) return <a href={href} {...props} />;
-  return <Link href={href} {...props} />;
+
+  // Keep fragment navigation on home/work and isolate the tools in both directions.
+  // Browser Back must not restore a tool inside a document that loaded tag manager.
+  if (path === "/" || path === "/work" || privateTools.includes(path) || privateTools.includes(current)) {
+    return <a href={href} onMouseEnter={onMouseEnter} onFocus={onFocus} {...props} />;
+  }
+
+  // Avoid fetching every destination as soon as a menu or directory is visible.
+  return (
+    <Link
+      href={href}
+      prefetch={intent ? null : false}
+      onMouseEnter={event => { setIntent(true); onMouseEnter?.(event); }}
+      onFocus={event => { setIntent(true); onFocus?.(event); }}
+      {...props}
+    />
+  );
 }

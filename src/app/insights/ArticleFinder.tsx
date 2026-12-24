@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowRight, Search, X } from "lucide-react";
 
 type Article = { title: string; slug: string; date: string; excerpt: string; image?: string; alt?: string };

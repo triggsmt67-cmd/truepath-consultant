@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowRight, CheckCircle2, LoaderCircle, Plus } from "lucide-react";
 import { trackAcceptedInquiry, type FormSource } from "@/lib/analytics";
 import styles from "./InquiryForm.module.css";
@@ -25,6 +25,7 @@ export default function InquiryForm({ source, topic, prompt = "What did the cust
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [detailPrompt, setDetailPrompt] = useState(prompt);
+  const requestId = useRef<string | undefined>(undefined);
   const confirmation = useRef<HTMLDivElement>(null);
   const id = source === "homepage" ? "home" : source;
   const sending = status === "sending";
@@ -47,10 +48,13 @@ export default function InquiryForm({ source, topic, prompt = "What did the cust
     setStatus("sending");
     setError("");
     try {
+      // Reuse this form instance’s ID if the response is lost and the visitor retries.
+      requestId.current ??= crypto.randomUUID?.();
       const response = await fetch("/api/contact", {
         method: "POST",
+        signal: AbortSignal.timeout(25000),
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(data), source }),
+        body: JSON.stringify({ ...Object.fromEntries(data), source, requestId: requestId.current }),
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.ok) {
@@ -61,7 +65,7 @@ export default function InquiryForm({ source, topic, prompt = "What did the cust
       trackAcceptedInquiry(result, source);
       setStatus("sent");
     } catch {
-      setError("I couldn’t receive your request. Check your connection and try again.");
+      setError("I couldn’t confirm your request. Check your connection or email me directly.");
       setStatus("error");
     }
   }

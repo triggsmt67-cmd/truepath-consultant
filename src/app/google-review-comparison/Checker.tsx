@@ -1,5 +1,6 @@
 "use client";
 
+import { useReviewMode } from "@/hooks/useReviewMode";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChartNoAxesCombined, Check, LoaderCircle } from "lucide-react";
 import { MountainSky, RangeLabel, Ridgeline, Road } from "@/components/Landscape";
@@ -44,7 +45,7 @@ function Listing({ shop }: { shop: Business }) {
   );
 }
 export default function Checker() {
-  const [mode, setMode] = useState("");
+  const mode = useReviewMode();
   const [query, setQuery] = useState({ name: "", town: "", service: "" });
   const [options, setOptions] = useState<Options>();
   const [own, setOwn] = useState("");
@@ -60,10 +61,6 @@ export default function Checker() {
   const demo = options?.token === "example";
 
   useEffect(() => {
-    fetch(api)
-      .then((r) => r.json())
-      .then((d) => setMode(d.mode))
-      .catch(() => setMode("example"));
     const counter = run;
     return () => {
       counter.current++;

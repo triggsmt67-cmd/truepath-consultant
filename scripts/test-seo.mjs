@@ -121,6 +121,11 @@ test('leaves external, API and media URLs intact and still sanitizes unsafe HTML
   assert.ok(!html.includes('<script'));
 });
 
+test('drops the duplicate empty editor paragraph without losing the article anchor', () => {
+  const paragraph = '<p id="ember79">Keep this paragraph</p>';
+  assert.equal(sanitizeWordPressHtml('<p id="ember79"></p>' + paragraph), paragraph);
+});
+
 test('omits an empty editor image slot and keeps the surrounding article and real images', () => {
   const html = sanitizeWordPressHtml('<figure><img decoding="async" src="https://html.onlineviewer.net/INSERT_URL" alt="Draft description" /></figure><h2>The Missoula Fog Effect</h2><figure><img src="/downloads/map.webp" alt="Map" /></figure>');
   assert.doesNotMatch(html, /INSERT_URL|Draft description/);

@@ -123,9 +123,20 @@ function CustomerPath() {
 
 export default function HomeHero() {
   const [paused, setPaused] = useState(false);
+  const hero = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = hero.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      section.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className={styles.hero} aria-labelledby="home-title" data-paused={paused}>
+    <section ref={hero} className={styles.hero} aria-labelledby="home-title" data-paused={paused}>
       <MountainRoad />
       <div className={styles.frame}>
         <div className={styles.copy}>

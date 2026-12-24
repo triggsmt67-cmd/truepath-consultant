@@ -1,6 +1,6 @@
 import { serviceLinks } from "@/lib/site-links";
 import { Ridgeline, Road } from "@/components/Landscape";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ServiceHero, ReviewInvite, Questions } from "@/components/ServiceSections";

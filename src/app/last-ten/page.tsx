@@ -2,7 +2,7 @@ import PageSchema from "@/components/PageSchema";
 import { RangeLabel, Ridgeline, Road } from "@/components/Landscape";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowDown, ArrowRight, Plus } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { auditServiceSchema } from "@/lib/marketing-audit";

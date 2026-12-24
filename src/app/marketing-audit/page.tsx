@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { ArrowDown, ArrowRight, Check, MailCheck, ClipboardList, Wrench } from "lucide-react";
 import { MountainSky, RangeLabel, Ridgeline, Road } from "@/components/Landscape";
 import { ReviewInvite } from "@/components/ServiceSections";

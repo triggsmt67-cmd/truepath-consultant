@@ -394,9 +394,10 @@ export function sanitizeWordPressHtml(
 
   return sanitizeHtml(normalizedHtml, {
     allowedTags,
-    // The inversion article contains an unfilled image slot from the editor.
-    exclusiveFilter: ({ tag, attribs }) =>
-      tag === "img" && attribs.src === "https://html.onlineviewer.net/INSERT_URL",
+    // Ignore editor placeholders, including a blank duplicate of the next paragraph’s ID.
+    exclusiveFilter: ({ tag, attribs, text, mediaChildren }) =>
+      (tag === "img" && attribs.src === "https://html.onlineviewer.net/INSERT_URL") ||
+      (tag === "p" && attribs.id === "ember79" && !text.trim() && !mediaChildren.length),
     allowedAttributes: {
       "*": ["class", "id", "title", "aria-*", "data-*"],
       a: ["href", "name", "target", "rel"],

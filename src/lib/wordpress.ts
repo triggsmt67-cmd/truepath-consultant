@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { reviseBusinessHubGuide } from "./business-hub-guide";
 
 const DEFAULT_WORDPRESS_API_URL = "https://admin.truepath406.com";
@@ -209,7 +210,8 @@ export async function getPostSeoTitle(slug: string): Promise<string | undefined>
   }
 }
 
-export async function getPostBySlug(slug: string): Promise<PostNode | null> {
+// Share the GraphQL POST between metadata and article rendering for one request.
+export const getPostBySlug = cache(async (slug: string): Promise<PostNode | null> => {
   const query = `
     query GetPostBySlug($slug: ID!) {
       post(id: $slug, idType: SLUG) {
@@ -239,4 +241,4 @@ export async function getPostBySlug(slug: string): Promise<PostNode | null> {
 
   const data = await fetchGraphQL<{ post: PostNode | null }>(query, { slug });
   return data.post ? publishedPost(data.post) : null;
-}
+});

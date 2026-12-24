@@ -8,7 +8,6 @@ import Button from "@/components/Button";
 import { useLeadDrawer } from "@/context/LeadDrawerContext";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import Navigation from "./Navigation";
 
 const callToActionLabel = "Request a 15-Minute Call";
@@ -20,6 +19,7 @@ export default function Header({ overHero = false }: { overHero?: boolean }) {
   const [pastIntro, setPastIntro] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { openDrawer } = useLeadDrawer();
+  const menuToggle = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
   const path = usePathname();
@@ -29,7 +29,7 @@ export default function Header({ overHero = false }: { overHero?: boolean }) {
     path === "/work" || path === "/marketing-audit" || path === "/missoula"
   );
 
-  useFocusTrap(mobileMenuRef, isMobileMenuOpen, closeMobileMenu);
+  useFocusTrap(mobileMenuRef, isMobileMenuOpen, closeMobileMenu, menuToggle);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -108,59 +108,44 @@ export default function Header({ overHero = false }: { overHero?: boolean }) {
             </button>
           )}
           <button
+            ref={menuToggle}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden p-2 -mr-2 transition-colors hover:text-primary"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            ref={mobileMenuRef}
-            id="mobile-navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 overflow-y-auto bg-background pt-20"
+      {isMobileMenuOpen && (
+        <div
+          ref={mobileMenuRef}
+          id="mobile-navigation"
+          className="menu-overlay fixed inset-0 z-30 overflow-y-auto bg-background pt-20"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="menu-content flex flex-col px-6 py-8"
           >
-            <motion.nav
-              aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3, delay: 0.05 }}
-              className="flex flex-col px-6 py-8"
-            >
-              <Navigation onNavigate={closeMobileMenu} />
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="mt-6"
+            <Navigation onNavigate={closeMobileMenu} />
+            <div className="mt-6">
+              <Button
+                variant="primary"
+                className="w-full justify-center"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openDrawer();
+                }}
               >
-                <Button
-                  variant="primary"
-                  className="w-full justify-center"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    openDrawer();
-                  }}
-                >
-                  {callToActionLabel}
-                </Button>
-              </motion.div>
-            </motion.nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {callToActionLabel}
+              </Button>
+            </div>
+          </nav>
+        </div>
+      )}
     </>
   );
 }

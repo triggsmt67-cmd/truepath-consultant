@@ -7,7 +7,7 @@
   color: white;
 }
 
-.hero[data-paused="true"] { --play: paused; }
+.hero[data-paused="true"], .hero[data-offscreen] { --play: paused; }
 
 .hero ::selection {
   background: var(--color-primary);
@@ -303,9 +303,9 @@
     animation: travel 14s linear 1s infinite var(--play);
   }
 
-  .title span { animation: rise .78s ease-out .15s backwards; }
-  .title span + span { animation-delay: .39s; }
-  .title em { animation: kindle .65s ease-out .85s backwards; }
+  /* Keep the headline readable at first paint. */
+  .title span { animation: settle .32s ease-out; }
+  .title em { animation: kindle .38s ease-out; }
   .question p { animation: rise .22s ease-out; }
 
   .call::before {
@@ -338,6 +338,7 @@
 }
 
 @keyframes drift { to { scale: 1.035; } }
+@keyframes settle { from { transform: translateY(.35rem); } }
 @keyframes rise { from { opacity: 0; transform: translateY(.6rem); } }
 @keyframes kindle { from { color: white; } }
 @keyframes dissolve { to { opacity: .15; } }

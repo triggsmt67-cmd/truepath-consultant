@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useId } from "react";
 import RangeMark from "./RangeMark";
 import styles from "./landscape.module.css";
 
@@ -26,6 +27,7 @@ export function Road({ bend }: { bend: keyof typeof stretches }) {
 // The first break is fog rolling into the valley. The other two are silhouettes
 // on the near and far sides of the pass.
 export function Ridgeline({ horizon }: { horizon: "mist" | "pine" | "dusk" }) {
+  const id = useId();
   if (horizon === "mist") {
     return (
       <svg aria-hidden="true" viewBox="0 0 1500 150" preserveAspectRatio="none" className={styles.ridge} data-horizon={horizon}>
@@ -36,8 +38,8 @@ export function Ridgeline({ horizon }: { horizon: "mist" | "pine" | "dusk" }) {
       </svg>
     );
   }
-  const fir = `fir-${horizon}`;
-  const grove = `grove-${horizon}`;
+  const fir = `fir-${id}`;
+  const grove = `grove-${id}`;
   return (
     <svg aria-hidden="true" viewBox="0 0 1500 150" preserveAspectRatio="none" className={styles.ridge} data-horizon={horizon}>
       <defs>

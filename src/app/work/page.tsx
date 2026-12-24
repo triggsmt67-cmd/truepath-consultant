@@ -8,7 +8,7 @@ import { origin } from "@/lib/site-identity";
 import PageSchema from "@/components/PageSchema";
 import { serviceLinks } from "@/lib/site-links";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 
 const CASE_STUDIES = [
   {

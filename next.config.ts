@@ -100,7 +100,7 @@ const nextConfig: NextConfig = {
     // Serve modern image formats for smaller file sizes
     formats: ['image/avif', 'image/webp'],
     // Limit generated image sizes to what we actually use
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
   },
   // Enable gzip + brotli compression

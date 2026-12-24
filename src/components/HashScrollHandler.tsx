@@ -7,7 +7,14 @@ export default function HashScrollHandler() {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
 
-    const target = document.getElementById(decodeURIComponent(hash));
+    let id: string;
+    try {
+      id = decodeURIComponent(hash);
+    } catch {
+      // A truncated escape in a shared URL must not take down the page.
+      return;
+    }
+    const target = document.getElementById(id);
     if (!target) return;
 
     const frame = window.requestAnimationFrame(() => {

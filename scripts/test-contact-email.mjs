@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -13,7 +13,7 @@ for (const formSource of ['homepage', 'drawer', 'last-ten']) {
   test(`${formSource} inquiry routes to Trevor's current address and replies to the visitor`, async () => {
     const calls = [];
     const context = {
-      exports: {}, Request, Response, console,
+      exports: {}, Request, Response, AbortSignal, console,
       process: { env: { RESEND_API_KEY: 'test-only' } },
       require: (name) => {
         assert.equal(name, 'node:crypto');
@@ -43,16 +43,18 @@ for (const formSource of ['homepage', 'drawer', 'last-ten']) {
   });
 }
 
-for (const scenario of ['honeypot', 'invalid', 'provider-failure']) {
+for (const scenario of ['honeypot', 'invalid', 'null', 'provider-failure', 'network-failure', 'unconfirmed-failure']) {
   test(`${scenario} never returns an accepted inquiry marker`, async () => {
     const calls = [];
     const context = {
-      exports: {}, Request, Response,
+      exports: {}, Request, Response, AbortSignal,
       console: { error() {} },
       process: { env: { RESEND_API_KEY: 'test-only' } },
       require: () => ({ randomUUID }),
       fetch: async (...args) => {
         calls.push(args);
+        if (scenario === 'network-failure') throw new Error('offline');
+        if (scenario === 'unconfirmed-failure') return Response.json({});
         return Response.json({ error: 'mock failure' }, { status: 500 });
       },
     };
@@ -61,10 +63,34 @@ for (const scenario of ['honeypot', 'invalid', 'provider-failure']) {
     if (scenario === 'honeypot') submission.company_url = 'spam';
     if (scenario === 'invalid') submission.email = 'invalid';
     const response = await context.exports.POST(new Request('https://truepath406.com/api/contact', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(submission),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(scenario === 'null' ? null : submission),
     }));
-    assert.equal(response.status, scenario === 'honeypot' ? 200 : scenario === 'invalid' ? 400 : 502);
+    assert.equal(response.status, scenario === 'honeypot' ? 200 : ['invalid', 'null'].includes(scenario) ? 400 : 502);
     assert.equal((await response.json()).inquiryAccepted, undefined);
-    assert.equal(calls.length, scenario === 'provider-failure' ? 1 : 0);
+    assert.equal(calls.length, scenario.endsWith('-failure') ? 1 : 0);
   });
 }
+
+test('an unchanged inquiry retry uses the same delivery key, edits and new forms get new keys', async () => {
+  const keys = [];
+  const context = {
+    exports: {}, Request, Response, AbortSignal, console,
+    process: { env: { RESEND_API_KEY: 'test-only' } },
+    require: () => ({ createHash, randomUUID }),
+    fetch: async (_, options) => {
+      keys.push(options.headers['Idempotency-Key']);
+      return Response.json({ id: 'mock-email' });
+    },
+  };
+  vm.runInNewContext(source, context);
+  const requestId = randomUUID();
+  for (const [id, challenge] of [[requestId, 'Test'], [requestId, 'Test'], [requestId, 'Edit'], [randomUUID(), 'Test']]) {
+    const response = await context.exports.POST(new Request('https://truepath406.com/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requestId: id, name: 'Example', email: 'visitor@example.com', challenge }),
+    }));
+    assert.equal((await response.json()).inquiryAccepted, true);
+  }
+  assert.equal(keys[0], keys[1]);
+  assert.equal(new Set(keys).size, 3);
+});

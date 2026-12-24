@@ -1,8 +1,9 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";
 
 type ContactSubmission = {
+  requestId?: unknown;
   source?: unknown;
   topic?: unknown;
   name?: unknown;
@@ -51,6 +52,10 @@ export async function POST(request: Request) {
   try {
     submission = (await request.json()) as ContactSubmission;
   } catch {
+    return Response.json({ error: "Invalid form submission." }, { status: 400 });
+  }
+
+  if (!submission || typeof submission !== "object" || Array.isArray(submission)) {
     return Response.json({ error: "Invalid form submission." }, { status: 400 });
   }
 
@@ -124,32 +129,41 @@ export async function POST(request: Request) {
     </div>
   `;
 
+  const body = JSON.stringify({ from, to: [to], reply_to: email, subject, html, text });
+  // A retry can follow provider acceptance if the response never reached the browser.
+  // Changed fields or a fresh form should still deliver a new message.
+  const requestId = readField(submission.requestId, 36);
+  const deliveryKey = /^[a-f0-9-]{36}$/i.test(requestId)
+    ? createHash("sha256").update(requestId).update(body).digest("hex")
+    : randomUUID();
+
   const resendResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(15000),
     headers: {
       Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       "Content-Type": "application/json",
-      "Idempotency-Key": randomUUID(),
+      "Idempotency-Key": deliveryKey,
     },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: email,
-      subject,
-      html,
-      text,
-    }),
-  });
+    body,
+  }).catch(() => null);
+
+  if (!resendResponse) {
+    console.error("Unable to confirm contact email delivery.");
+    return Response.json({ error: "I couldn’t confirm your request." }, { status: 502 });
+  }
 
   if (!resendResponse.ok) {
-    const resendError = await resendResponse.text();
-    console.error("Resend contact email failed:", resendResponse.status, resendError);
+    console.error("Resend contact email failed:", resendResponse.status);
     return Response.json(
       { error: "Your request could not be sent. Please try again." },
       { status: 502 },
     );
   }
 
-  // Count an inquiry only after the mail provider accepts the request.
+  // A successful status without a message ID is not a confirmed inquiry.
+  const result = await resendResponse.json().catch(() => null);
+  if (!result?.id) return Response.json({ error: "I couldn’t confirm your request." }, { status: 502 });
+
   return Response.json({ ok: true, inquiryAccepted: true });
 }
